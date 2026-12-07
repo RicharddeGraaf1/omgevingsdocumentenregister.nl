@@ -32,9 +32,14 @@
   // Sinds 2026-12-07 (overleg gebruiker): Rijk standaard mee, en het zoekveld op trefwoorden standaard aan.
   var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'aan', STANDAARD_INSTRUCTIEREGELS = 'verbergen';
   var STANDAARD_DOCUMENTEN = 'totaal';
+  // Telefoon (gebruiker 2026-12-07): standaard de onderwerpenboom, de kaart in een eigen tab, zodat
+  // er geen lange pagina is om door te scrollen. Bepaald bij het laden; een link zonder ?nav= volgt
+  // dus het toestel waarop hij geopend wordt.
+  var IS_TELEFOON = window.matchMedia('(max-width: 900px)').matches;
+  var STANDAARD_NAV = IS_TELEFOON ? 'boom' : 'tegels';
   // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei aan.
   var STANDAARD_DELEN = 'aan';
-  var staat = { loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: 'tegels', paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
+  var staat = { loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
 
   //   pad      alleen de kopjes boven het artikel — onderwerp én subcategorie
   //   imow     alleen het IMOW-thema van de juridische regels — geen subcategorie
@@ -375,7 +380,7 @@
       }
       else if (staat.view.alles) q.set('weergave', 'alle-documenten');
       if (staat.indeling !== STANDAARD_INDELING) q.set('indeling', staat.indeling);
-      if (staat.nav !== 'tegels') q.set('nav', staat.nav);
+      if (staat.nav !== STANDAARD_NAV) q.set('nav', staat.nav);
       if (staat.documentkeuze) q.set('documentkeuze', staat.documentkeuze);
       if (staat.documenten !== STANDAARD_DOCUMENTEN) q.set('documenten', staat.documenten);
       if (staat.paneel !== STANDAARD_PANEEL) q.set('paneel', staat.paneel);
@@ -401,6 +406,24 @@
     if (loc) delen.push(loc.label || 'gekozen punt');
     delen.push('Regels op maat · Omgevingsdocumentenregister');
     return delen.join(' · ');
+  }
+
+  // ── Tabs op de telefoon: Regels en Kaart (gebruiker 2026-12-07) ──
+  // Geen lange pagina met de kaart erboven: elk scherm vult de telefoon. De kaart blijft dezelfde
+  // kaart (werkingsgebied, kenmerken), alleen in een eigen tab. Een klik op de kaart kiest een
+  // locatie en gaat terug naar de regels.
+  function zetTab(tab) {
+    var kaart = tab === 'kaart';
+    document.body.classList.toggle('tab-kaart', kaart);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-knop'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false');
+    });
+    if (kaart) requestAnimationFrame(function () { RomKaart.herschaal(); });
+  }
+  function initTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-knop'), function (b) {
+      b.addEventListener('click', function () { zetTab(b.getAttribute('data-tab')); });
+    });
   }
 
   // ── Mijn locatie via gps (gebruiker 2026-12-07, zoals op ocd-viewer.nl) ──
@@ -498,7 +521,7 @@
 
   function navUitUrl() {
     var v = new URLSearchParams(location.search).get('nav');
-    return NAV_VORMEN[v] ? v : 'tegels';
+    return NAV_VORMEN[v] ? v : STANDAARD_NAV;
   }
 
   function paneelUitUrl() {
@@ -571,6 +594,8 @@
     });
     input.addEventListener('blur', function () { setTimeout(sluitSuggesties, 150); });
     $('wijzig-locatie').addEventListener('click', function () {
+      document.body.classList.add('zoek-open');   // op de telefoon staat het adresveld anders weggeklapt
+      zetTab('regels');
       $('lijst').scrollTop = 0;
       input.focus(); input.select();
     });
@@ -668,6 +693,7 @@
     staat.view = opties.view || {};
     var nr = ++staat.volgnr;
     document.body.classList.add('heeft-locatie');
+    document.body.classList.remove('zoek-open');
     $('context').hidden = false;
     $('context-locatie').textContent = loc.label || ('RD ' + loc.x + ', ' + loc.y);
     $('context-telling').textContent = '';
@@ -3558,7 +3584,10 @@
   function toonBoom(nr) {
     var doel = $('resultaat');
     doel.appendChild(el('div', { class: 'res-kop' }, [el('h1', { text: 'Waar bent u naar op zoek?' })]));
-    if (metVraagvenster()) doel.appendChild(vraagVak(''));
+    // Bij I en J het zoekveld op trefwoorden, zoals boven de tegels; bij A-H de vraag.
+    var wijzer = metVraagvenster() && isEigen() ? wegwijzerVak() : null;
+    if (wijzer) doel.appendChild(wijzer.el);
+    else if (metVraagvenster()) doel.appendChild(vraagVak(''));
     var blok = el('section', { class: 'onderwerpen', 'aria-labelledby': 'ow-kop' }, [
       el('div', { class: 'ow-kopregel' }, [
         el('h2', { class: 'label', id: 'ow-kop', text: 'Onderwerpen op deze locatie' }),
@@ -3578,6 +3607,7 @@
         .sort(function (a, b) { return tel[b] - tel[a]; });
       // Indeling I: de tegels in hun vaste volgorde, en tellen zoals de tegels (regels; beleid apart).
       var telI = isEigen() ? telEigen(alle) : null;
+      if (wijzer) wijzer.vul(alle, telI);
       if (telI) ids = RomThema.I.tegels.map(function (tg) { return tg.id; })
         .filter(function (k) { return (telI.regels[k] || 0) + (telI.beleid[k] || 0); });
       if (!ids.length) {
@@ -3604,6 +3634,13 @@
         if (staat.view.onderwerp === id) k.zetOpen(true);
       });
       blok.appendChild(boom);
+      // Uit de wegwijzer of een gedeelde link: meteen dat ene artikel in het leesvenster.
+      if (staat.view.open) {
+        var o = staat.view.open;
+        delete staat.view.open;
+        var x = alle.filter(function (x) { return x.art.sleutel === o.sleutel && x.doc.bron_id === o.bron; })[0];
+        if (x) { x.art._bron = x.doc.bron_id; lees.stapel = []; openLeesvenster(x.art, null); }
+      }
     });
   }
 
@@ -3814,6 +3851,7 @@
     if (vast === true) titel.appendChild(el('span', { class: 'tag ei-vast-tag', text: 'Bestemming van deze plek', title: RomThema.I.bestemming.uitleg }));
     if (!metDocumentkeuze()) titel.appendChild(el('span', { class: 'muted boom-bron', text: ' · ' + (x.hoofd.regeling || '(zonder titel)') }));
     var rij = el('button', { type: 'button', class: 'boom-art' }, [titel]);
+    x.art._bron = x.doc.bron_id;   // voor de deelbare link naar dit artikel
     rij.addEventListener('click', function () {
       lees.stapel = [];
       openLeesvenster(x.art, rij);
@@ -4857,12 +4895,12 @@
     });
     /** Alle keuzes terug op hun standaard; true als de lijst opnieuw getekend moet worden. */
     function naarStandaard() {
-      var anders = staat.indeling !== STANDAARD_INDELING || staat.nav !== 'tegels' || !!staat.documentkeuze ||
+      var anders = staat.indeling !== STANDAARD_INDELING || staat.nav !== STANDAARD_NAV || !!staat.documentkeuze ||
         staat.documenten !== STANDAARD_DOCUMENTEN || staat.vraagvenster !== STANDAARD_VRAAGVENSTER ||
         staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS;
       staat.delen = STANDAARD_DELEN; zetDelen();
       staat.indeling = STANDAARD_INDELING; $('indeling').value = staat.indeling;
-      staat.nav = 'tegels'; nav.value = 'tegels';
+      staat.nav = STANDAARD_NAV; nav.value = STANDAARD_NAV;
       staat.documentkeuze = null; staat.documenten = STANDAARD_DOCUMENTEN; zetDocumentenMenu();
       staat.vraagvenster = STANDAARD_VRAAGVENSTER; vv.checked = STANDAARD_VRAAGVENSTER === 'aan';
       staat.instructieregels = STANDAARD_INSTRUCTIEREGELS; ir.value = STANDAARD_INSTRUCTIEREGELS;
@@ -4871,7 +4909,7 @@
       return anders;
     }
     nav.addEventListener('change', function () {
-      staat.nav = NAV_VORMEN[nav.value] ? nav.value : 'tegels';
+      staat.nav = NAV_VORMEN[nav.value] ? nav.value : STANDAARD_NAV;
       bewaar();
       if (staat.docs) toon(staat.volgnr);
     });
@@ -5024,7 +5062,7 @@
   function start() {
     initThema();
     RomKaart.init('kaart', {
-      opKlik: function (x, y) { kiesLocatie({ x: x, y: y, label: '' }); }
+      opKlik: function (x, y) { kiesLocatie({ x: x, y: y, label: '' }); zetTab('regels'); }
     });
     initZoeken();
     initWeergave();
@@ -5034,6 +5072,7 @@
     initVensters();
     initDelen();
     initGps();
+    initTabs();
 
     var uitUrl = leesUrl();
     if (uitUrl) kiesLocatie(uitUrl, { uitUrl: true, view: viewUitUrl() });

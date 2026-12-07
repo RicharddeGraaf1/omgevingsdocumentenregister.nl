@@ -728,3 +728,46 @@ body.weergave-naast .werkvlak { --b-lees: 640px; }   /* een eigen gesleepte bree
 @media (max-width: 900px) {
   body:not(.heeft-locatie) .kaartvlak { height: 30vh; min-height: 200px; }
 }
+
+/* ── Telefoon: tabs Regels en Kaart, geen lange pagina (gebruiker 2026-12-07) ──
+   Het scherm is zo hoog als de telefoon. De kop en de contextbalk staan vast, de regels scrollen
+   binnen hun eigen vlak, de kaart staat in een eigen tab. Het leesvenster bedekt alleen het
+   werkvlak, zodat de tabs bereikbaar blijven: een artikel lezen en dan op Kaart tikken toont zijn gebied.
+   Dezelfde grens als IS_TELEFOON in app.js. */
+.tabbalk { display: none; }
+@media (max-width: 900px) {
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .kop, .context, .tabbalk { flex: none; }
+  .context { max-height: 42dvh; overflow-y: auto; }
+  .heeft-locatie .kop-nav { display: none; }
+  .werkvlak { flex: 1; min-height: 0; display: block; position: relative; }
+  .lijst { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
+  .kaartvlak, .heeft-locatie .kaartvlak, body:not(.heeft-locatie) .kaartvlak {
+    position: absolute; inset: 0; height: auto; min-height: 0; border: 0; }
+  body:not(.tab-kaart) .kaartvlak { visibility: hidden; pointer-events: none; }
+  body.tab-kaart .lijst, body.tab-kaart .leesvenster { display: none; }
+  .leesvenster { position: absolute; inset: 0; z-index: 20; }
+  .tabbalk { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--lijn); background: var(--blad);
+    padding-bottom: env(safe-area-inset-bottom); }
+  .tab-knop { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; padding: 6px 4px;
+    border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--inkt-3); cursor: pointer; }
+  .tab-knop .icoon { width: 22px; height: 22px; }
+  .tab-knop[aria-selected="true"] { color: var(--acc); font-weight: 700; box-shadow: inset 0 2px 0 var(--acc); }
+  .voet { font-size: 12px; }
+}
+/* Telefoon, na de locatiekeuze: alles wat ruimte kost en al bekend is, gaat weg. Het adresveld komt
+   terug via het potlood bij Locatie; Delen is alleen een icoon naast de locatie. */
+@media (max-width: 900px) {
+  .heeft-locatie:not(.zoek-open) .zoek { display: none; }
+  .context { row-gap: 6px; }
+  .context > .context-pil:not(.modus-pil):not(.geavanceerd-optie) { flex: 1 1 0; }
+  .context-telling { display: none; }
+  .deel-knop { order: 0; margin-left: 0; padding: 0 10px; min-height: 36px; }
+  .deel-knop .deel-tekst { display: none; }
+  .modus-pil { order: 9; font-size: 12.5px; padding-block: 1px; }
+  .weergave-knop { min-height: 36px; }
+  body.boom-weergave #resultaat > .res-kop { display: none; }
+  .ow-kopregel .muted { display: none; }
+  .lijst { padding-top: 12px; gap: 10px; }
+}
