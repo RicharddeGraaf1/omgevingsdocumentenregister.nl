@@ -32,7 +32,9 @@
   // Sinds 2026-12-07 (overleg gebruiker): Rijk standaard mee, en het zoekveld op trefwoorden standaard aan.
   var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'aan', STANDAARD_INSTRUCTIEREGELS = 'verbergen';
   var STANDAARD_DOCUMENTEN = 'totaal';
-  var staat = { loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: 'tegels', paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
+  // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei aan.
+  var STANDAARD_DELEN = 'aan';
+  var staat = { loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: 'tegels', paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
 
   //   pad      alleen de kopjes boven het artikel — onderwerp én subcategorie
   //   imow     alleen het IMOW-thema van de juridische regels — geen subcategorie
@@ -93,7 +95,7 @@
   // Standaard of geavanceerd (gebruiker 2026-11-25). Standaard toont alleen locatie en weergave en
   // gebruikt de standaardinstellingen; geavanceerd toont alle keuzemenu's. Een link met een van
   // deze parameters opent geavanceerd, anders zou een gedeelde instelling onzichtbaar meegaan.
-  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'instructieregels'];
+  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'delen', 'instructieregels'];
   function zetModus() {
     $('context').classList.toggle('modus-standaard', staat.modus !== 'geavanceerd');
     Array.prototype.forEach.call(document.querySelectorAll('input[name="modus"]'), function (r) { r.checked = r.value === staat.modus; });
@@ -378,6 +380,7 @@
       if (staat.documenten !== STANDAARD_DOCUMENTEN) q.set('documenten', staat.documenten);
       if (staat.paneel !== STANDAARD_PANEEL) q.set('paneel', staat.paneel);
       if (staat.vraagvenster !== STANDAARD_VRAAGVENSTER) q.set('vraagvenster', staat.vraagvenster);
+      if (staat.delen !== STANDAARD_DELEN) q.set('delen', staat.delen);
       if (staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS) q.set('instructieregels', staat.instructieregels);
       if (staat.modus === 'geavanceerd') q.set('modus', 'geavanceerd');
       if (staat.weergave !== 'juridisch') q.set('tekst', staat.weergave);
@@ -398,6 +401,46 @@
     if (loc) delen.push(loc.label || 'gekozen punt');
     delen.push('Regels op maat · Omgevingsdocumentenregister');
     return delen.join(' · ');
+  }
+
+  // ── Mijn locatie via gps (gebruiker 2026-12-07, zoals op ocd-viewer.nl) ──
+  /** WGS84 naar RD (EPSG:28992) met de benaderingsreeks van Schreutelkamp en Strang van Hees:
+   *  op ongeveer een meter nauwkeurig, ruim genoeg voor een gps-fix, en zonder proj4.
+   *  null buiten het RD-bereik van leesUrl(): daar gelden deze regels niet. */
+  function wgsNaarRd(lat, lon) {
+    var dp = 0.36 * (lat - 52.15517440), dl = 0.36 * (lon - 5.38720621);
+    var x = 155000 + 190094.945 * dl - 11832.228 * dp * dl - 114.221 * dp * dp * dl - 32.391 * Math.pow(dl, 3)
+      - 0.705 * dp - 2.340 * Math.pow(dp, 3) * dl - 0.608 * dp * Math.pow(dl, 3) - 0.008 * dl * dl + 0.148 * dp * dp * Math.pow(dl, 3);
+    var y = 463000 + 309056.544 * dp + 3638.893 * dl * dl + 73.077 * dp * dp - 157.984 * dp * dl * dl + 59.788 * Math.pow(dp, 3)
+      + 0.433 * dl - 6.439 * dp * dp * dl * dl - 0.032 * dp * dl + 0.092 * Math.pow(dl, 4) - 0.054 * dp * Math.pow(dl, 4);
+    if (!isFinite(x) || !isFinite(y) || x < -7000 || x > 300000 || y < 289000 || y > 629000) return null;
+    return { x: Math.round(x), y: Math.round(y) };
+  }
+
+  function initGps() {
+    var knop = $('gps-knop'), melding = $('gps-melding');
+    if (!knop) return;
+    if (!navigator.geolocation) { knop.hidden = true; return; }
+    var label = knop.querySelector('.gps-tekst'), bezig = false;
+    function meld(t) { melding.textContent = t || ''; melding.hidden = !t; }
+    knop.addEventListener('click', function () {
+      if (bezig) return;
+      bezig = true; meld(''); knop.disabled = true; label.textContent = 'Locatie bepalen…';
+      function klaar() { bezig = false; knop.disabled = false; label.textContent = 'Mijn locatie'; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        klaar();
+        var rd = wgsNaarRd(pos.coords.latitude, pos.coords.longitude);
+        if (!rd) { meld('Uw locatie ligt buiten Nederland; daar gelden deze regels niet.'); return; }
+        sluitSuggesties();
+        $('zoekinput').value = '';
+        kiesLocatie({ x: rd.x, y: rd.y, label: '' });
+      }, function (e) {
+        klaar();
+        // Weigeren is een geldige keuze; zoeken en de kaart blijven werken.
+        meld(e && e.code === 1 ? 'Geen toestemming voor uw locatie. Zoek een adres of klik op de kaart.'
+          : 'Uw locatie kon niet worden bepaald. Zoek een adres of klik op de kaart.');
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    });
   }
 
   // ── Delen (overleg 2026-12-07) ────────────────────────
@@ -476,6 +519,17 @@
   function vraagvensterUitUrl() {
     var v = new URLSearchParams(location.search).get('vraagvenster');
     return VRAAGVENSTERS[v] ? v : STANDAARD_VRAAGVENSTER;
+  }
+
+  function delenUitUrl() {
+    var v = new URLSearchParams(location.search).get('delen');
+    return v === 'aan' || v === 'uit' ? v : STANDAARD_DELEN;
+  }
+  /** De knop Delen staat er alleen als het vinkje aan staat. */
+  function zetDelen() {
+    $('delen').checked = staat.delen === 'aan';
+    $('deel-knop').hidden = staat.delen !== 'aan';
+    if (staat.delen !== 'aan') $('deel-melding').hidden = true;
   }
 
   function instructieregelsUitUrl() {
@@ -4769,9 +4823,16 @@
     zetPaneelKlasse();
     function bewaar() { if (staat.loc) schrijfUrl({ x: staat.loc.x, y: staat.loc.y, label: staat.loc.label }, true); }
     var vv = $('vraagvenster');
-    staat.vraagvenster = vraagvensterUitUrl(); vv.value = staat.vraagvenster;
+    staat.vraagvenster = vraagvensterUitUrl(); vv.checked = staat.vraagvenster === 'aan';
+    var dl = $('delen');
+    staat.delen = delenUitUrl(); zetDelen();
+    dl.addEventListener('change', function () {
+      staat.delen = dl.checked ? 'aan' : 'uit';
+      zetDelen();
+      bewaar();
+    });
     vv.addEventListener('change', function () {
-      staat.vraagvenster = VRAAGVENSTERS[vv.value] ? vv.value : STANDAARD_VRAAGVENSTER;
+      staat.vraagvenster = vv.checked ? 'aan' : 'uit';
       bewaar();
       if (staat.docs) toon(staat.volgnr);
     });
@@ -4799,10 +4860,11 @@
       var anders = staat.indeling !== STANDAARD_INDELING || staat.nav !== 'tegels' || !!staat.documentkeuze ||
         staat.documenten !== STANDAARD_DOCUMENTEN || staat.vraagvenster !== STANDAARD_VRAAGVENSTER ||
         staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS;
+      staat.delen = STANDAARD_DELEN; zetDelen();
       staat.indeling = STANDAARD_INDELING; $('indeling').value = staat.indeling;
       staat.nav = 'tegels'; nav.value = 'tegels';
       staat.documentkeuze = null; staat.documenten = STANDAARD_DOCUMENTEN; zetDocumentenMenu();
-      staat.vraagvenster = STANDAARD_VRAAGVENSTER; vv.value = STANDAARD_VRAAGVENSTER;
+      staat.vraagvenster = STANDAARD_VRAAGVENSTER; vv.checked = STANDAARD_VRAAGVENSTER === 'aan';
       staat.instructieregels = STANDAARD_INSTRUCTIEREGELS; ir.value = STANDAARD_INSTRUCTIEREGELS;
       if (staat.view.onderwerp && !RomThema.inSet(staat.view.onderwerp, tegelset())) staat.view = {};
       if (staat.paneel !== STANDAARD_PANEEL) { pan.value = STANDAARD_PANEEL; pan.dispatchEvent(new Event('change')); }
@@ -4971,6 +5033,7 @@
     initVerwijzingen();
     initVensters();
     initDelen();
+    initGps();
 
     var uitUrl = leesUrl();
     if (uitUrl) kiesLocatie(uitUrl, { uitUrl: true, view: viewUitUrl() });
@@ -4986,7 +5049,8 @@
       staat.documenten = documentenUitUrl();
       zetDocumentenMenu();
       zetPaneelKlasse();
-      staat.vraagvenster = vraagvensterUitUrl(); $('vraagvenster').value = staat.vraagvenster;
+      staat.vraagvenster = vraagvensterUitUrl(); $('vraagvenster').checked = staat.vraagvenster === 'aan';
+      staat.delen = delenUitUrl(); zetDelen();
       staat.instructieregels = instructieregelsUitUrl(); $('instructieregels').value = staat.instructieregels;
       staat.modus = modusUitUrl(); zetModus();
       if (staat.loc && staat.docs && loc.x === staat.loc.x && loc.y === staat.loc.y) {

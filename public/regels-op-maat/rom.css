@@ -703,3 +703,28 @@ body.weergave-naast .werkvlak { --b-lees: 640px; }   /* een eigen gesleepte bree
   .kop-nav { gap: 0; margin-inline: -8px; scrollbar-width: none; }
   .kop-nav a { padding: 8px 8px; }
 }
+
+/* ── Mijn locatie (gps) en vinkjes onder Geavanceerd (2026-12-07) ── */
+.gps-knop { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-right: -6px; padding: 6px 10px; min-height: 36px;
+  border: 0; border-left: 1px solid var(--lijn); background: none; font: inherit; font-size: 13.5px; color: var(--acc); cursor: pointer; }
+.gps-knop:hover { background: var(--acc-zacht); }
+.gps-knop[disabled] { color: var(--inkt-3); cursor: progress; }
+.gps-knop[hidden] { display: none; }
+.gps-melding { margin: 0; font-size: 13px; color: var(--inkt-2); }
+.gps-melding[hidden] { display: none; }
+.heeft-locatie .gps-melding { display: none; }
+.vink-pil { gap: 14px; padding-right: 10px; }
+.vink { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+.vink input { margin: 0; accent-color: var(--acc); cursor: pointer; }
+.deel-knop[hidden] { display: none; }
+@media (max-width: 900px) {
+  .gps-knop { min-height: 44px; font-size: 14px; }
+}
+/* Telefoon: Mijn locatie als brede knop onder het adresveld; vóór de keuze een lagere kaart, zodat het zoeken in beeld is. */
+@media (max-width: 600px) {
+  .zoekveld { flex-wrap: wrap; padding-bottom: 0; }
+  .gps-knop { flex-basis: calc(100% + 24px); justify-content: center; margin: 0 -12px; border-left: 0; border-top: 1px solid var(--lijn); }
+}
+@media (max-width: 900px) {
+  body:not(.heeft-locatie) .kaartvlak { height: 30vh; min-height: 200px; }
+}
