@@ -853,6 +853,38 @@ def keuze_i(c):
     return tuple(k) if k else None
 
 
+# ── Indeling J: werkzaamheden als ingang op I (2026-12-09) ──
+# Een werkzaamheid (public/regels-op-maat/werkzaamheden.js) wijst naar een subonderwerp van I; J meet dus
+# I, maar met de keuze die de bezoeker via de werkzaamheid maakt. Welke werkzaamheid de bezoeker bij een
+# vraag kiest: gelezen uit de vraag (curatie van de agent, scope 2). None = er past geen werkzaamheid; op de
+# site rest dan het zoekveld of indeling I, en dat telt hier als niet gevonden. Twijfel: 6 (boten verhuren
+# onder ligplaats), 25/26 (sportschool als bedrijf), 27 (meertje onder beregenen).
+J_KEUZE = {
+    1: "huis", 2: "huis", 3: "huis", 30: "huis", 4: "winkel", 5: "winkel", 6: "ligplaats", 7: None,
+    8: "dakkapel", 9: "dakkapel", 10: "dakkapel", 24: "dakkapel", 11: "warmtepomp", 12: "beregenen",
+    13: "bedrijf", 14: None, 15: None, 16: None, 17: None, 18: None, 19: "asbest", 20: "archeologie",
+    21: None, 22: None, 23: "schutting", 25: "bedrijf", 26: "bedrijf", 27: "beregenen", 28: None, 29: "geluid",
+}
+
+
+def laad_werkzaamheden():
+    t = (Path(__file__).resolve().parents[2] / "public" / "regels-op-maat" / "werkzaamheden.js").read_text(encoding="utf-8")
+    d = json.loads(t[t.index("window.RomWerkzaamheden"):].split("=", 1)[1].rsplit(";", 1)[0])
+    return {w["id"]: w for g in d["groepen"] for w in g["werk"]}
+
+
+WERK = laad_werkzaamheden()
+GOLDEN_NAAM = ""
+
+
+def keuze_j(c):
+    """(werkzaamheid-id, (tegel, sub)) bij indeling J, of None als de vraag niet in J_KEUZE staat (scope 1)."""
+    if "golden_scope2" not in GOLDEN_NAAM or c["id"] not in J_KEUZE:
+        return None
+    w = J_KEUZE[c["id"]]
+    return (w, tuple(WERK[w]["naar"]) if w else None)
+
+
 def zoektekst_i(a):
     w = a.get("wro") or {}
     return " | ".join(norm(x) for x in [a.get("opschrift"), w.get("bestemming")] + list(a.get("kopjepad") or []) +
@@ -1095,6 +1127,11 @@ def draai_case(api, c, met_vraag=True):
                     erachter = staat_achter(docs, doc, met_rijk=met_rijk, met_beleid=True)
                     achter_i = artikelen_achter_tegels_i(api, loc, docs, met_rijk) if erachter else alle
                     du["toegang"][m] = toegang_i(raak, achter_i, ki, c.get("termen_d"), documentkeuze=not erachter)
+                    kj = keuze_j(c)
+                    if kj:
+                        mj = m.replace("eigen", "werk")
+                        du["toegang"][mj] = (toegang_i(raak, achter_i, kj[1], c.get("termen_d"), documentkeuze=not erachter)
+                                             if kj[1] else {"gevonden": False, "score": 0.0, "uitleg": "geen werkzaamheid past"})
         du["indeling"] = {}
         for modus in MODI:
             per = []
@@ -1204,7 +1241,7 @@ def excel_ja(v):
 
 # Eén letter per variant (gebruiker 2026-10-24). F heette tot dan D′. De zin per variant staat in
 # de README onder "De varianten in één zin".
-VARIANTEN = [("pad", "A · kopjes (opschriftpad)"), ("imow", "B · label van de overheid (IMOW-annotatie)"),
+VARIANTEN_ALLE = VARIANTEN = [("pad", "A · kopjes (opschriftpad)"), ("imow", "B · label van de overheid (IMOW-annotatie)"),
              ("hybride", "C · kopjes, anders label (hybride, site-standaard)"),
              ("stelsel", "D · negen tegels"), ("meervoudig", "E · negen tegels, onder elke passende tegel"),
              ("stelsel_act", "F · negen tegels + soort activiteit"),
@@ -1215,7 +1252,9 @@ VARIANTEN = [("pad", "A · kopjes (opschriftpad)"), ("imow", "B · label van de 
              ("direct", "H, documentkeuze uit (standaard bij H)"),
              ("direct_totaal", "H, documentkeuze uit, documenten totaal (ook Rijk)"),
              ("eigen", "I · eigen onderwerpen en subonderwerpen, zonder documentkeuze"),
-             ("eigen_totaal", "I, documenten totaal (ook Rijk)")]
+             ("eigen_totaal", "I, documenten totaal (ook Rijk)"),
+             ("werk", "J · werkzaamheden (ingang op I), zonder documentkeuze"),
+             ("werk_totaal", "J, documenten totaal (ook Rijk; site-standaard)")]
 
 
 def toegang_cel(t):
@@ -1230,6 +1269,8 @@ def toegang_sectie(resultaten, g):
     rij = [x for x in resultaten if g[x["id"]].get("benchmark30")]
     if not rij:
         return []
+    met_j = any("werk" in (x.get("toegang") or {}) for x in rij)
+    VARIANTEN = [v for v in VARIANTEN_ALLE if met_j or not v[0].startswith("werk")]
     r = ["", "## Toegang via onderwerp — de %d benchmarkvragen (Excel kolom N en O)" % len(rij), "",
          "Per vraag: valt het verwachte artikel onder de tegel uit kolom M (Toeleiding), en tussen hoeveel "
          "artikelen staat het daar in het document? Met het verwachte subonderwerp telt de sub, anders de hele tegel. "
@@ -1297,6 +1338,20 @@ def toegang_sectie(resultaten, g):
     st_t = sum(bool(((x.get("toegang") or {}).get("eigen_totaal") or {}).get("streng")) for x in rij)
     r += ["", "Streng: **%d van %d**; kaal (alleen tegel en subonderwerp): **%d van %d**. Met documenten totaal (ook Rijk) "
           "streng: **%d van %d**." % (streng, len(rij), kaal, len(rij), st_t, len(rij))]
+    if met_j:
+        r += ["", "### Indeling J — werkzaamheden als ingang op I", "",
+              "Werkzaamheid per vraag staat in `J_KEUZE`; elke werkzaamheid leidt naar een subonderwerp van I. "
+              "Past er geen werkzaamheid, dan telt de vraag als niet gevonden.", "",
+              "| # | Werkzaamheid | → I-subonderwerp | J (totaal) | I (totaal) |", "|---|---|---|---|---|"]
+        for x in rij:
+            t = x.get("toegang") or {}
+            kj = keuze_j(g[x["id"]])
+            r.append("| %d | %s | %s | %s | %s |" % (
+                x["id"], WERK[kj[0]]["naam"] if kj and kj[0] else "—",
+                "%s › %s" % (ii.tegel_naam(kj[1][0]), ii.sub_naam(*kj[1])) if kj and kj[1] else "—",
+                toegang_cel(t.get("werk_totaal")), toegang_cel(t.get("eigen_totaal"))))
+        r += ["", "Vragen met een passende werkzaamheid: **%d van %d**." % (
+            sum(1 for x in rij if (keuze_j(g[x["id"]]) or (None, None))[0]), len(rij))]
     return r
 
 
@@ -1380,6 +1435,8 @@ def main():
     global WATER_OUD
     WATER_OUD = a.water_als_waterkering
 
+    global GOLDEN_NAAM
+    GOLDEN_NAAM = Path(a.golden).name
     golden = json.load(open(a.golden, encoding="utf-8"))
     if a.case:
         ids = {int(i) for i in a.case.split(",")}

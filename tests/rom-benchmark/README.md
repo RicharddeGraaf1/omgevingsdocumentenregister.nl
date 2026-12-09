@@ -195,6 +195,14 @@ de testset (Valkenburg, Delft, Staphorst, Groningen, Hoogeveen, Zundert, Vlissin
 de regels in een subonderwerp, 4% nergens, een lijst na tegel en subonderwerp telt doorgaans 9 regels. Op de
 testpunten is dat 67%, 5% en 8.
 
+### Indeling J: werkzaamheden als ingang op I (2026-12-09)
+
+Indeling *J* (`?indeling=werk`) toont werkzaamheden in de taal van de bezoeker (*Een dakkapel plaatsen of het dak
+verbouwen*, `public/regels-op-maat/werkzaamheden.js`); elke werkzaamheid wijst naar een subonderwerp van I. J meet
+dus `toegang_i()`, met de keuze die via de werkzaamheid loopt (`J_KEUZE`, alleen scope 2, curatie van de agent). Past
+er geen werkzaamheid, dan telt de vraag als niet gevonden: op de site rest dan het zoekveld of indeling I, en die
+meet de benchmark al. Varianten `werk` en `werk_totaal` (documenten totaal, de site-standaard).
+
 ### Scope 2: de testvragen van 17-11-2026
 
 `Benchmark testvragen RoM - nieuwe scope - EL - 17-11-2026.xlsx` telt 30 vragen: 19 uit de oude set (kolom
