@@ -1848,6 +1848,13 @@
   // RoM toont regels en geeft geen oordeel (gebruikersbesluit 2026-09-17).
   var STAP = { wacht: 'wacht', bezig: 'bezig', klaar: 'klaar' };
 
+  // De OCD-API neemt hoogstens zoveel uitgezette termen aan (`uitgesloten_termen`,
+  // max_length in regelteksten_bij_vraag.py); één termen meer geeft 422. Eén klik
+  // op de synoniemengroep zet er zo 50 tot 150 uit. We sturen daarom de eerste
+  // MAX_UITGESLOTEN mee (begrippen en vraagtermen gaan voor, zie herstart) en
+  // filteren de rest hier, binnen wat terugkomt.
+  var MAX_UITGESLOTEN = 40;
+
   function zoekVraag(vraag, uitgesloten) {
     var loc = staat.loc;
     var sleutel = Math.round(loc.x) + ',' + Math.round(loc.y) + '|' + vraag.toLowerCase() +
@@ -1856,7 +1863,7 @@
     vragen[sleutel] = api('/v1/regelteksten-bij-vraag', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: vraag, x: loc.x, y: loc.y, max_concepts: 5,
-        max_regelteksten: 50, uitgesloten_termen: uitgesloten })
+        max_regelteksten: 50, uitgesloten_termen: uitgesloten.slice(0, MAX_UITGESLOTEN) })
     });
     vragen[sleutel].catch(function () { delete vragen[sleutel]; });
     return vragen[sleutel];
@@ -1943,6 +1950,8 @@
       var concepten = d.matched_concepts || [];
       var aan = {};   // term -> aan
       termen.forEach(function (t) { aan[t.term] = true; });
+      // Wat boven MAX_UITGESLOTEN niet naar de server ging, komt terug: het blijft uit.
+      uit.forEach(function (t) { if (aan[t]) aan[t] = false; });
 
       // Stap 1: begrippen en termen
       stapBegrip.klaar();
@@ -1992,7 +2001,8 @@
 
         var lijstje = el('div', { class: 'chips syn-lijst', hidden: true });
         syn.forEach(function (t) { lijstje.appendChild(termChip(t)); });
-        var groep = el('button', { type: 'button', class: 'chip chip-groep', 'aria-pressed': 'true',
+        var groep = el('button', { type: 'button', class: 'chip chip-groep',
+          'aria-pressed': syn.some(function (t) { return aan[t.term]; }) ? 'true' : 'false',
           title: 'Verwante woorden uit de begrippenlijst van het DSO' },
           [nl(syn.length) + ' synoniemen uit de begrippenlijst']);
         groep.addEventListener('click', function () {
@@ -2055,8 +2065,16 @@
           uitAantal ? el('div', { class: 'stap-acties' }, [
             el('p', { class: 'stap-tekst', text: uitAantal + (uitAantal === 1 ? ' term' : ' termen') +
               ' uitgezet. De lijst is nu gefilterd binnen wat al was opgehaald.' }),
+            // Alleen als er sinds de laatste ophaal iets nieuws uit staat; anders zou
+            // opnieuw zoeken precies hetzelfde verzoek sturen.
+            !termen.some(function (t) { return !aan[t.term] && uit.indexOf(t.term) < 0; }) ? null :
             el('button', { type: 'button', class: 'knop knop-stil', onclick: function () {
-              herstart(termen.filter(function (t) { return !aan[t.term]; }).map(function (t) { return t.term; }));
+              // Wat al eerder uit stond blijft uit; begrippen en vraagtermen vóór de
+              // synoniemen, zodat die binnen MAX_UITGESLOTEN naar de server gaan.
+              var nieuw = termen.filter(function (t) { return !aan[t.term]; }).sort(function (a, b) {
+                return (a.bron === 'skos-trefwoord') - (b.bron === 'skos-trefwoord');
+              }).map(function (t) { return t.term; });
+              herstart(nieuw.concat(uit.filter(function (t) { return nieuw.indexOf(t) < 0; })));
             } }, ['Opnieuw zoeken zonder deze term' + (uitAantal === 1 ? '' : 'en')]),
             el('button', { type: 'button', class: 'knop knop-stil', onclick: function () {
               termen.forEach(function (t) { aan[t.term] = true; });

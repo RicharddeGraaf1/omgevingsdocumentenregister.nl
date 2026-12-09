@@ -737,7 +737,10 @@ body.weergave-naast .werkvlak { --b-lees: 640px; }   /* een eigen gesleepte bree
 .tabbalk { display: none; }
 @media (max-width: 900px) {
   html, body { height: 100%; }
-  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  /* min-height: 0 is nodig: de algemene regel bovenaan zet min-height: 100vh, en op Android is 100vh
+     de hoogte zónder adresbalk. Die wint van height, dus de body werd een adresbalk hoger dan het
+     scherm en de tabbalk viel er onderaf buiten (gebruiker 2026-12-07, Android Chrome). */
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
   .kop, .context, .tabbalk { flex: none; }
   .context { max-height: 42dvh; overflow-y: auto; }
   .heeft-locatie .kop-nav { display: none; }
