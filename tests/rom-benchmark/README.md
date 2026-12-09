@@ -203,6 +203,12 @@ dus `toegang_i()`, met de keuze die via de werkzaamheid loopt (`J_KEUZE`, alleen
 er geen werkzaamheid, dan telt de vraag als niet gevonden: op de site rest dan het zoekveld of indeling I, en die
 meet de benchmark al. Varianten `werk` en `werk_totaal` (documenten totaal, de site-standaard).
 
+Run `2026-12-09_203650` (productie, scope 2), haalbaar van 30: **J 17,3** (totaal 15,6), I 25,3 (totaal 23,0). Waar
+een werkzaamheid past (21 van 30) scoort J gelijk aan I, op twee na: J vindt 19 (asbest via *Asbest verwijderen* ›
+Slopen, I niet) en mist 25 (sportschool als bedrijf; het artikel staat onder Sport). Het gat zit in de negen vragen
+zonder werkzaamheid: 7, 14–18, 21, 22 en 28. Die run miste `werk` in `TOEGANG_EXTRA`; J is offline herberekend op
+dezelfde resultaten (A t/m I identiek).
+
 ### Scope 2: de testvragen van 17-11-2026
 
 `Benchmark testvragen RoM - nieuwe scope - EL - 17-11-2026.xlsx` telt 30 vragen: 19 uit de oude set (kolom
