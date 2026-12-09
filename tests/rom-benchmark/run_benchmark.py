@@ -688,7 +688,7 @@ MODI_D = {"stelsel": False, "stelsel_act": True}   # modus -> activiteitengroep 
 MODI_E = ("meervoudig",)
 MODI = ("pad", "imow", "hybride") + tuple(MODI_D) + MODI_E
 TOEGANG_EXTRA = ["hybride_verfijnd", "direct", "direct_document", "hybride_samen", "meervoudig_samen", "eigen",
-                 "direct_totaal", "eigen_totaal"]
+                 "direct_totaal", "eigen_totaal", "werk", "werk_totaal"]
 
 # ── Variant E: D + meer tegels per artikel (2026-10-24) ──
 # Zelfde tegels en chips als D, maar een artikel staat onder ELKE tegel waarover het iets regelt:
