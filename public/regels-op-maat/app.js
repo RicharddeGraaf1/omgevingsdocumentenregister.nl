@@ -39,7 +39,7 @@
   var STANDAARD_NAV = IS_TELEFOON ? 'boom' : 'tegels';
   // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei aan.
   var STANDAARD_DELEN = 'aan';
-  var staat = { loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
+  var staat = { stijl: 'eigen', loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
 
   //   pad      alleen de kopjes boven het artikel — onderwerp én subcategorie
   //   imow     alleen het IMOW-thema van de juridische regels — geen subcategorie
@@ -53,11 +53,14 @@
   //            subonderwerpen, activiteiten een niveau lager; standaard geen documentkeuze
   //   eigen    indeling I (proef, 2026-11-17): eigen tegels en vaste subonderwerpen in gewone taal
   //            (indeling-i.js); nooit een documentkeuze, beleid in een eigen lijst
-  var INDELINGEN = { hybride: 1, pad: 1, imow: 1, stelsel: 1, stelsel_act: 1, meervoudig: 1, hybride_verfijnd: 1, direct: 1, eigen: 1, werk: 1 };
+  var INDELINGEN = { hybride: 1, pad: 1, imow: 1, stelsel: 1, stelsel_act: 1, meervoudig: 1, hybride_verfijnd: 1, direct: 1, eigen: 1, werk: 1, burger: 1 };
   //   werk     indeling J (2026-12-07): werkzaamheden ("Een dakkapel plaatsen") als ingang, bovenop de
   //            indeling van I (werkzaamheden.js). Telt en toont wat I indeelt; alleen het overzicht verschilt.
-  function isEigen() { return staat.indeling === 'eigen' || staat.indeling === 'werk'; }
+  //   burger   indeling K (2026-12-11): onderwerpen voor burgers naar het ontwerp van 2026-12-09, bundels van
+  //            subonderwerpen van I (indeling-k.js); Geavanceerd zoeken toont de thema's van I.
+  function isEigen() { return staat.indeling === 'eigen' || staat.indeling === 'werk' || staat.indeling === 'burger'; }
   function isWerk() { return staat.indeling === 'werk'; }
+  function isBurger() { return staat.indeling === 'burger'; }
   // Twee keuzes over het scherm, los van de indeling (gebruiker 2026-11-03): hoe zoekt u
   // (onderwerp-tegels of onderwerpenboom) en wat staat er op de kaart (objecten op deze
   // locatie, of de kenmerken van het geopende artikel).
@@ -100,7 +103,26 @@
   // Standaard of geavanceerd (gebruiker 2026-11-25). Standaard toont alleen locatie en weergave en
   // gebruikt de standaardinstellingen; geavanceerd toont alle keuzemenu's. Een link met een van
   // deze parameters opent geavanceerd, anders zou een gedeelde instelling onzichtbaar meegaan.
-  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'delen', 'instructieregels'];
+  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'delen', 'instructieregels', 'stijl'];
+  // DSO-toolkit-gebaseerd (gebruiker 2026-12-11): een vinkje onder Geavanceerd dat dezelfde schermen in de stijl van de
+  // DSO Toolkit zet. De stylesheet komt van het CDN van de toolkit, alleen als het vinkje aan staat; de toolkit zelf
+  // staat niet in deze repo (de toolkit staat hergebruik door derden alleen met toestemming toe). rom.css vertaalt
+  // de eigen bouwstenen onder html.dso. Standaard uit.
+  var DSO_CSS = 'https://cdn.dso-toolkit.nl/dso-toolkit/105.0.1/dist/dso.min.css', STANDAARD_STIJL = 'eigen';
+  function stijlUitUrl() { return new URLSearchParams(location.search).get('stijl') === 'dso' ? 'dso' : STANDAARD_STIJL; }
+  function zetStijl() {
+    var aan = staat.stijl === 'dso', link = document.getElementById('dso-css');
+    if (aan && !link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet'; link.id = 'dso-css'; link.href = DSO_CSS;
+      // Vóór rom.css: de vertaling in rom.css (html.dso) gaat dan voor op de basisstijl van de toolkit.
+      var rom = document.querySelector('link[href^="/regels-op-maat/rom.css"]');
+      document.head.insertBefore(link, rom || null);
+    }
+    if (link) link.disabled = !aan;
+    document.documentElement.classList.toggle('dso', aan);
+    var v = document.getElementById('dso'); if (v) v.checked = aan;
+  }
   function zetModus() {
     $('context').classList.toggle('modus-standaard', staat.modus !== 'geavanceerd');
     Array.prototype.forEach.call(document.querySelectorAll('input[name="modus"]'), function (r) { r.checked = r.value === staat.modus; });
@@ -373,6 +395,12 @@
       q.set('x', loc.x); q.set('y', loc.y);
       if (loc.label) q.set('locatie', loc.label);
       if (staat.view.vraag) q.set('vraag', staat.view.vraag);
+      else if (staat.view.plan) {
+        q.set('plan', staat.view.plan);
+        if (staat.view.tab) q.set('tab', staat.view.tab);
+        if (staat.view.per) q.set('per', staat.view.per);
+      }
+      else if (staat.view.themas) q.set('overzicht', 'themas');
       else if (staat.view.onderwerp) {
         q.set('onderwerp', staat.view.onderwerp); if (staat.view.sub) q.set('sub', staat.view.sub);
         // Het open artikel gaat mee in de link (deelbaarheid, overleg 2026-12-07).
@@ -387,6 +415,7 @@
       if (staat.vraagvenster !== STANDAARD_VRAAGVENSTER) q.set('vraagvenster', staat.vraagvenster);
       if (staat.delen !== STANDAARD_DELEN) q.set('delen', staat.delen);
       if (staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS) q.set('instructieregels', staat.instructieregels);
+      if (staat.stijl !== STANDAARD_STIJL) q.set('stijl', staat.stijl);
       if (staat.modus === 'geavanceerd') q.set('modus', 'geavanceerd');
       if (staat.weergave !== 'juridisch') q.set('tekst', staat.weergave);
     }
@@ -399,12 +428,14 @@
   function paginaTitel(loc) {
     var delen = [];
     if (loc && staat.view.vraag) delen.push('“' + staat.view.vraag + '”');
+    else if (loc && staat.view.plan && K_PER_ID[staat.view.plan]) delen.push(K_PER_ID[staat.view.plan].naam);
+    else if (loc && staat.view.themas) delen.push('Alle onderwerpen');
     else if (loc && staat.view.onderwerp) {
       var sub = staat.view.sub && isEigen() ? RomThema.subNaamI(staat.view.onderwerp, staat.view.sub) : null;
       delen.push(sub || RomThema.naam(staat.view.onderwerp));
     }
     if (loc) delen.push(loc.label || 'gekozen punt');
-    delen.push('Regels op maat · Omgevingsdocumentenregister');
+    delen.push('Digitale zandbak · Omgevingsdocumentenregister');
     return delen.join(' · ');
   }
 
@@ -506,6 +537,11 @@
     var q = new URLSearchParams(location.search);
     var v = (q.get('vraag') || '').trim();
     if (v.length >= 2) return { vraag: v.slice(0, 500) };
+    if (isBurger()) {
+      var pl = q.get('plan');
+      if (pl && K_PER_ID[pl]) return { plan: pl, tab: q.get('tab') === 'locatie' ? 'locatie' : undefined, per: q.get('per') === 'gezag' ? 'gezag' : undefined };
+      if (q.get('overzicht') === 'themas') return { themas: true };
+    }
     var o = q.get('onderwerp');
     var s = q.get('sub');
     // Een oude link (van voor I de standaard werd) kan een tegel van een andere set noemen: dan het overzicht.
@@ -710,7 +746,8 @@
     tekenPaneel();
 
     // Perceel: van de lookup als de gebruiker een perceel koos, anders het perceel onder het punt.
-    (loc.perceel ? Promise.resolve({ geometrie_rd: loc.perceel, weergavenaam: loc.label }) : perceelBij(loc.x, loc.y))
+    staat.perceelPromise = loc.perceel ? Promise.resolve({ geometrie_rd: loc.perceel, weergavenaam: loc.label }) : perceelBij(loc.x, loc.y);
+    staat.perceelPromise
       .then(function (p) {
         if (nr !== staat.volgnr) return;
         var gelukt = p && RomKaart.toonPerceel(p.geometrie_rd);
@@ -848,7 +885,8 @@
     leeg(doel);
     sluitLeesvenster();
     artikelDicht();
-    var inBoom = staat.nav === 'boom' && !staat.view.vraag && !staat.view.alles && staat.docs.length > 0;
+    // K heeft eigen schermen (ook op de telefoon): geen boom, behalve onder een thema van Geavanceerd zoeken.
+    var inBoom = staat.nav === 'boom' && !staat.view.vraag && !staat.view.alles && staat.docs.length > 0 && !isBurger();
     document.body.classList.toggle('boom-weergave', inBoom);
     RomKaart.herschaal();
     if (!staat.docs.length) {
@@ -859,6 +897,8 @@
     if (staat.view.vraag) toonVraag(staat.view.vraag, nr);
     else if (staat.view.alles) toonDocumenten(nr);
     else if (inBoom) toonBoom(nr);
+    else if (isBurger() && staat.view.plan) toonPlanBurger(staat.view.plan, nr);
+    else if (isBurger() && staat.view.themas) toonThemasBurger(nr);
     else if (staat.view.onderwerp) toonOnderwerp(staat.view.onderwerp, nr);
     else toonOnderwerpen(nr);
   }
@@ -945,6 +985,7 @@
   }
 
   function toonOnderwerpen(nr) {
+    if (isBurger()) return toonOnderwerpenBurger(nr);
     if (isEigen()) return toonOnderwerpenEigen(nr);
     var doel = $('resultaat');
     doel.appendChild(el('div', { class: 'res-kop' }, [el('h1', { text: 'Waar bent u naar op zoek?' })]));
@@ -1547,6 +1588,532 @@
       rij,
       mg.bron ? el('p', { class: 'ow-noot', text: 'Bron: ' + mg.bron }) : null
     ]);
+  }
+
+  // ── Indeling K: onderwerpen voor burgers (ontwerp 2026-12-09, gebruiker 2026-12-11) ──
+  // Een eerste scherm voor inwoners: vijf groepen met onderwerpen in hun woorden, een zoekveld dat
+  // synoniemen kent, een kaart "Over deze locatie" en een ingang Geavanceerd zoeken (de thema's van I).
+  // K deelt niets opnieuw in: een onderwerp bundelt subonderwerpen van I (indeling-k.js). Spiegel van
+  // toegang_k() in tests/rom-benchmark/run_benchmark.py: wijzig ze samen.
+  var K = window.RomIndelingK || { groepen: [], veel_gezocht: [] };
+  var K_PER_ID = {};
+  K.groepen.forEach(function (g) {
+    g.onderwerpen.forEach(function (o) {
+      o.groep = g;
+      o._ook = (o.ook || []).map(function (x) { return { naar: x.naar, rx: new RegExp(x.als) }; });
+      K_PER_ID[o.id] = o;
+    });
+  });
+
+  /** Staat dit artikel onder het burgeronderwerp? 'naar' via een subonderwerp van I (of de bestemming van
+   *  de plek bij een tegel daarvan), 'ook' via een aanvullend subonderwerp en het patroon, anders null. */
+  function inPlan(o, x) {
+    var pl = x.art.plekken || [];
+    if (o.naar.some(function (n) {
+      return pl.some(function (p) { return p[0] === n[0] && (p[1] === n[1] || p[1] === RomThema.VAST); });
+    })) return 'naar';
+    if (!o._ook.length) return null;
+    var tekst = eigenZoektekst(x.art);
+    return o._ook.some(function (k) {
+      return k.rx.test(tekst) && pl.some(function (p) { return p[0] === k.naar[0] && p[1] === k.naar[1]; });
+    }) ? 'ook' : null;
+  }
+
+  /** Per burgeronderwerp het aantal regels (beleid apart). */
+  function telBurger(alle) {
+    var uit = {};
+    Object.keys(K_PER_ID).forEach(function (id) { uit[id] = { regels: 0, beleid: 0 }; });
+    alle.forEach(function (x) {
+      var beleid = isBeleid(x.hoofd);
+      Object.keys(K_PER_ID).forEach(function (id) {
+        if (inPlan(K_PER_ID[id], x)) uit[id][beleid ? 'beleid' : 'regels']++;
+      });
+    });
+    return uit;
+  }
+
+  /** Oppervlakte van een WKT-(multi)polygoon in RD, in m² (schoenveterformule, gaten eraf). */
+  function oppervlakteWkt(wkt) {
+    var s = String(wkt || '');
+    if (!/POLYGON/i.test(s)) return null;
+    var som = 0;
+    s.replace(/^\s*MULTIPOLYGON\s*/i, '').replace(/^\s*POLYGON\s*/i, '').split(/\)\s*\)\s*,\s*\(\s*\(/).forEach(function (poly) {
+      poly.split(/[()]/).filter(function (r) { return /\d/.test(r); }).forEach(function (ring, i) {
+        var p = ring.trim().split(/\s*,\s*/).map(function (xy) { return xy.trim().split(/\s+/).map(Number); });
+        var a = 0;
+        for (var j = 0; j < p.length - 1; j++) a += p[j][0] * p[j + 1][1] - p[j + 1][0] * p[j][1];
+        som += (i === 0 ? 1 : -1) * Math.abs(a / 2);
+      });
+    });
+    return som > 0 ? som : null;
+  }
+
+  /** Een stukje tekst met het gezochte deel vet, zoals in het ontwerp: "<b>Schut</b>ting of erfafscheiding". */
+  function metNadruk(tekst, q) {
+    var t = RomThema.kleinTekst(tekst), i = -1, van = 0;
+    while ((van = t.indexOf(q, van)) >= 0) { if (van === 0 || /[\s,(\-]/.test(t.charAt(van - 1))) { i = van; break; } van++; }
+    if (i < 0) i = t.indexOf(q);
+    if (i < 0) return [tekst];
+    return [tekst.slice(0, i), el('strong', { text: tekst.slice(i, i + q.length) }), tekst.slice(i + q.length)];
+  }
+
+  /** Burgeronderwerpen bij een ingetikt woord: eerst op de naam, dan op een synoniem. */
+  function burgerTreffers(q) {
+    var uit = [];
+    K.groepen.forEach(function (g) {
+      g.onderwerpen.forEach(function (o) {
+        var naam = RomThema.kleinTekst(o.naam), i = naam.indexOf(q);
+        if (i >= 0) { uit.push({ o: o, rang: i === 0 || /[\s,]/.test(naam.charAt(i - 1)) ? 0 : 1 }); return; }
+        var syn = (o.zoek || []).filter(function (z) { return RomThema.kleinTekst(z).indexOf(q) === 0; })[0];
+        if (syn) uit.push({ o: o, syn: syn, rang: 2 });
+      });
+    });
+    return uit.sort(function (a, b) { return a.rang - b.rang; });
+  }
+
+  /** Het zoekveld van K: onderwerpen op deze locatie (met synoniemen), thema's voor professionals, en zoeken in
+   *  alle regels. Toetsenbord zoals de wegwijzer van I. */
+  function burgerZoekVak() {
+    var invoer = el('input', { type: 'search', id: 'burger-zoek', autocomplete: 'off', spellcheck: 'false',
+      placeholder: 'Bijv. dakkapel, schutting, boom kappen', 'aria-label': 'Waar zoekt u regels over?',
+      role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'burger-sugg', 'aria-autocomplete': 'list' });
+    var lijst = el('div', { class: 'bz-lijst', id: 'burger-sugg', role: 'listbox', hidden: true });
+    var tel = null, items = [], actief = -1, telI = null;
+
+    function sluit() { lijst.hidden = true; invoer.setAttribute('aria-expanded', 'false'); actief = -1; invoer.removeAttribute('aria-activedescendant'); }
+    function markeerItem(i) {
+      actief = i;
+      items.forEach(function (it, j) { it.el.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      if (i >= 0) { invoer.setAttribute('aria-activedescendant', items[i].el.id); items[i].el.scrollIntoView({ block: 'nearest' }); }
+    }
+    function optie(id, kids, ga, klasse) {
+      var o = el('div', { role: 'option', id: id, class: 'bz-optie' + (klasse ? ' ' + klasse : ''), 'aria-selected': 'false' }, kids);
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); sluit(); ga(); });
+      items.push({ el: o, ga: ga });
+      return o;
+    }
+    function teken() {
+      var ruw = invoer.value.trim(), q = RomThema.kleinTekst(ruw);
+      leeg(lijst); items = []; actief = -1;
+      if (q.length < 2) { sluit(); return; }
+      var treffers = burgerTreffers(q).slice(0, 6);
+      if (treffers.length) lijst.appendChild(el('div', { class: 'bz-groepkop', text: 'Onderwerpen op deze locatie' }));
+      treffers.forEach(function (t, i) {
+        var n = tel ? tel[t.o.id].regels : null;
+        lijst.appendChild(optie('bz-o-' + i, [
+          el('span', { class: 'bz-tekst' }, t.syn
+            ? metNadruk(t.syn, q).concat([el('span', { class: 'bz-syn', text: ' → ' + t.o.naam })])
+            : metNadruk(t.o.naam, q)),
+          el('span', { class: 'bz-groep', text: t.o.groep.naam + (n === null ? '' : ' · ' + (n ? regelsTekst(n) : 'geen regels')) })
+        ], function () { navigeer({ plan: t.o.id }); }, n === 0 ? 'bz-leeg' : null));
+      });
+      // Thema's van Geavanceerd zoeken (I): "Schutting, tuin en andere bouwwerken — Alle onderwerpen".
+      var thema = RomThema.wegwijzerI(q).filter(function (p) { return p.sub; }).slice(0, treffers.length ? 2 : 4);
+      if (thema.length) lijst.appendChild(el('div', { class: 'bz-groepkop', text: 'Alle onderwerpen (geavanceerd)' }));
+      thema.forEach(function (p, i) {
+        var n = telI ? (telI.regels[p.tegel + '/' + p.sub] || 0) : null;
+        lijst.appendChild(optie('bz-t-' + i, [
+          el('span', { class: 'bz-tekst' }, metNadruk(p.naam, q)),
+          el('span', { class: 'bz-groep', text: p.tegelNaam + (n === null ? '' : ' · ' + (n ? regelsTekst(n) : 'geen regels')) })
+        ], function () { navigeer({ onderwerp: p.tegel, sub: p.sub }); }));
+      });
+      if (!treffers.length && !thema.length) lijst.appendChild(el('div', { class: 'bz-geen', text: 'Geen onderwerp gevonden voor “' + ruw + '”.' }));
+      lijst.appendChild(el('div', { class: 'bz-scheiding', role: 'separator' }));
+      lijst.appendChild(optie('bz-vraag', [icoon(PAD_ZOEK), el('span', { class: 'bz-tekst', text: 'Zoek “' + ruw + '” in alle regels op deze locatie' })],
+        function () { navigeer({ vraag: ruw.slice(0, 500) }); }, 'bz-vraag'));
+      lijst.hidden = false;
+      invoer.setAttribute('aria-expanded', 'true');
+    }
+    invoer.addEventListener('input', teken);
+    invoer.addEventListener('focus', function () { if (invoer.value.trim().length >= 2) teken(); });
+    invoer.addEventListener('blur', sluit);
+    invoer.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { if (!lijst.hidden) { e.preventDefault(); e.stopPropagation(); sluit(); } return; }
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (lijst.hidden) teken(); markeerItem((actief + 1) % items.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); markeerItem((actief <= 0 ? items.length : actief) - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); var it = items[actief >= 0 ? actief : 0]; sluit(); it.ga(); }
+    });
+    function zoek(e) {
+      e.preventDefault();
+      var ruw = invoer.value.trim();
+      if (ruw.length < 2) { invoer.focus(); return; }
+      var t = burgerTreffers(RomThema.kleinTekst(ruw));
+      sluit();
+      navigeer(t.length ? { plan: t[0].o.id } : { vraag: ruw.slice(0, 500) });
+    }
+    var vorm = el('form', { class: 'bz', role: 'search', onsubmit: zoek }, [
+      el('div', { class: 'bz-veld' }, [invoer, lijst]),
+      el('button', { type: 'submit', class: 'knop bz-knop' }, ['Zoeken'])
+    ]);
+    return { el: vorm, vul: function (t, ti) { tel = t; telI = ti; if (document.activeElement === invoer) teken(); } };
+  }
+
+  // De kaart "Over deze locatie": perceel, functie, bouwhoogte en (uitklapbaar) de rest. Alles komt uit de
+  // objecten op het punt (/v1/viewer/objecten) en het perceel van PDOK; het register rekent niets uit.
+  var FUNCTIE_GA = /functie/i, BIJZONDER_GA = /erfgoed|natuur|landschap|cultuur|monument|beperking|water|defensie|geluid|externe veiligheid|bodem/i;
+  function locatieKaart() {
+    var meer = false;
+    var dl = el('dl', { class: 'lk-rijen' }), dlMeer = el('dl', { class: 'lk-rijen lk-meer', hidden: true });
+    var knop = el('button', { type: 'button', class: 'lk-knop', 'aria-expanded': 'false', text: 'Meer over deze locatie …' });
+    knop.addEventListener('click', function () {
+      meer = !meer;
+      dlMeer.hidden = !meer;
+      knop.setAttribute('aria-expanded', meer ? 'true' : 'false');
+      knop.textContent = meer ? 'Minder tonen' : 'Meer over deze locatie …';
+    });
+    var kaart = el('section', { class: 'lk blad', 'aria-labelledby': 'lk-kop' }, [
+      el('h2', { id: 'lk-kop', class: 'lk-kop', text: 'Over deze locatie' }),
+      dl, dlMeer, knop
+    ]);
+    function rij(doel, term, waarde) { doel.appendChild(el('dt', { text: term })); doel.appendChild(el('dd', {}, waarde)); }
+    function staal(naam) {
+      var k = kleurVoorNaam(naam);
+      return el('span', { class: 'lk-staal', 'aria-hidden': 'true', style: 'background:' + k.vlak + ';border-color:' + k.rand });
+    }
+    function namenLijst(xs) {
+      return [el('span', { class: 'lk-lijst' }, xs.map(function (x) { return el('span', { class: 'lk-item' }, [staal(x), hoofdletter(x)]); }))];
+    }
+    function uniek(xs) { var g = {}; return xs.filter(function (x) { x = String(x || '').trim(); if (!x || g[x.toLowerCase()]) return false; g[x.toLowerCase()] = true; return true; }); }
+    dl.appendChild(el('p', { class: 'laden lk-laden', text: 'Kenmerken ophalen…' }));
+
+    Promise.all([objectenOpPunt(), staat.perceelPromise || Promise.resolve(null)]).then(function (r) {
+      var d = r[0] || {}, p = r[1];
+      leeg(dl);
+      var opp = p && oppervlakteWkt(p.geometrie_rd);
+      rij(dl, 'Perceel', [opp ? nl(Math.round(opp)) + ' m²' : 'Geen perceel op dit punt',
+        p && p.weergavenaam ? el('span', { class: 'lk-onder', text: p.weergavenaam }) : null]);
+      var gas = d.gebiedsaanwijzingen || [], wro = d.wro_bestemmingen || [];
+      var functies = uniek(gas.filter(function (g) { return FUNCTIE_GA.test(g.type || ''); }).map(function (g) { return g.naam; })
+        .concat(wro.filter(function (o) { return /^enkelbestemming/i.test(o.object_type || ''); }).map(function (o) { return o.naam; })));
+      var bijzonder = uniek(gas.filter(function (g) { return !FUNCTIE_GA.test(g.type || '') && BIJZONDER_GA.test((g.type || '') + ' ' + (g.naam || '')); })
+        .map(function (g) { return g.naam || g.type; })
+        .concat(wro.filter(function (o) { return /^dubbelbestemming/i.test(o.object_type || ''); }).map(function (o) { return o.naam; })));
+      // In het ontwerp staan functie en bijzondere gebieden samen onder Functie: dat leest de bewoner als "wat is dit hier".
+      if (functies.length || bijzonder.length) rij(dl, 'Functie', namenLijst(functies.concat(bijzonder.slice(0, 2))));
+      var hoogtes = [];
+      (d.normwaarden || []).forEach(function (w) {
+        if (/bouwhoogte/i.test((w.naam || '') + ' ' + (w.type_norm || '')) && w.waarde != null) hoogtes.push(Number(w.waarde));
+      });
+      wro.forEach(function (o) {
+        (o.maatvoering || []).forEach(function (m) {
+          Object.keys(m).forEach(function (k) { if (/bouwhoogte/i.test(k) && isFinite(parseFloat(m[k]))) hoogtes.push(parseFloat(m[k])); });
+        });
+      });
+      hoogtes = hoogtes.filter(isFinite).sort(function (a, b) { return a - b; });
+      if (hoogtes.length) {
+        var lo = hoogtes[0], hi = hoogtes[hoogtes.length - 1];
+        var t = function (v) { return String(v).replace('.', ','); };
+        rij(dl, 'Bouwhoogte', [lo === hi ? 'Maximaal ' + t(lo) + ' meter' : t(lo) + ' - ' + t(hi) + ' meter afhankelijk van de plek']);
+      }
+      if (!dl.firstChild.nextSibling) dl.appendChild(el('p', { class: 'lk-onder', text: 'Over functie en bouwhoogte staat op dit punt niets in de kenmerken van de regels.' }));
+      // Meer: de rest van de gebiedsaanwijzingen, aanduidingen en normen, en wat er in de documenten staat.
+      if (bijzonder.length > 2) rij(dlMeer, 'Bijzonder', namenLijst(bijzonder.slice(2)));
+      var andere = uniek(gas.filter(function (g) { return !FUNCTIE_GA.test(g.type || '') && !BIJZONDER_GA.test((g.type || '') + ' ' + (g.naam || '')); })
+        .map(function (g) { return g.naam || g.type; }));
+      if (andere.length) rij(dlMeer, 'Gebieden', [el('span', { class: 'lk-lijst' }, andere.slice(0, 6).map(function (x) { return el('span', { class: 'lk-item', text: hoofdletter(x) }); }))]);
+      var aanduidingen = uniek(wro.filter(function (o) { return /aanduiding|bouwvlak/i.test(o.object_type || ''); }).map(function (o) { return o.naam; }));
+      if (aanduidingen.length) rij(dlMeer, 'Aanduiding', [aanduidingen.slice(0, 5).map(hoofdletter).join(' · ')]);
+      var normen = uniek((d.normwaarden || []).filter(function (w) { return !/bouwhoogte/i.test((w.naam || '') + ' ' + (w.type_norm || '')); }).map(normNaam));
+      if (normen.length) rij(dlMeer, 'Normen', [normen.slice(0, 5).join(' · ')]);
+      var tellen = {};
+      (staat.docs || []).forEach(function (doc) { var g = groepVan(doc); tellen[g] = (tellen[g] || 0) + 1; });
+      rij(dlMeer, 'Documenten', [GROEPEN.filter(function (g) { return tellen[g.id]; }).map(function (g) {
+        return nl(tellen[g.id]) + ' ' + { lokaal: 'lokaal', wro: 'bestemmingsplan', beleid: 'beleid', rijk: 'landelijk' }[g.id];
+      }).join(' · ')]);
+    });
+    return kaart;
+  }
+
+  /** Het eerste scherm van K: locatie, zoeken, veel gezocht, onderwerpen per groep en Geavanceerd zoeken. */
+  function toonOnderwerpenBurger(nr) {
+    var doel = $('resultaat');
+    doel.appendChild(locatieKaart());
+    doel.appendChild(el('div', { class: 'res-kop bk-kop' }, [
+      el('h1', { text: 'Welke regels gelden voor uw plan?' }),
+      el('p', { class: 'muted', text: 'Zoek op wat u wilt doen, of kies een onderwerp.' })
+    ]));
+    var zoekvak = burgerZoekVak();
+    doel.appendChild(zoekvak.el);
+    var veel = el('div', { class: 'bk-veel' }, [el('span', { class: 'muted', text: 'Veel gezocht:' })]);
+    (K.veel_gezocht || []).forEach(function (v) {
+      if (!K_PER_ID[v.plan]) return;
+      veel.appendChild(el('button', { type: 'button', class: 'bk-chip', 'data-plan': v.plan, onclick: function () { navigeer({ plan: v.plan }); } }, [v.label]));
+    });
+    doel.appendChild(veel);
+    var raster = el('div', { class: 'bk-raster' });
+    var blok = el('section', { class: 'bk-onderwerpen', 'aria-labelledby': 'bk-ow' }, [
+      el('div', { class: 'bk-ow-kop' }, [
+        el('h2', { id: 'bk-ow', text: 'Onderwerpen' }),
+        el('p', { class: 'muted', text: 'Veelvoorkomende plannen van inwoners en kleine bedrijven' })
+      ]),
+      el('p', { class: 'laden', text: 'Regels tellen…' }),
+      raster
+    ]);
+    doel.appendChild(blok);
+    var rijen = {};
+    K.groepen.forEach(function (g) {
+      var lijst = el('ul', { class: 'bk-links' }, g.onderwerpen.map(function (o) {
+        var aantal = el('span', { class: 'bk-aantal mono' });
+        var a = el('a', { href: '#', 'data-plan': o.id, onclick: function (e) { e.preventDefault(); navigeer({ plan: o.id }); } }, [
+          el('span', { text: o.naam }), aantal]);
+        rijen[o.id] = { a: a, aantal: aantal };
+        return el('li', {}, [a]);
+      }));
+      raster.appendChild(el('div', { class: 'bk-kaart blad' }, [
+        el('div', { class: 'bk-kaart-kop' }, [el('span', { class: 'bk-icoon' }, [RomThema.icoon(g.icoon, 22)]), el('h3', { text: g.naam })]),
+        lijst
+      ]));
+    });
+    raster.appendChild(el('a', { href: '#', class: 'bk-kaart bk-geavanceerd blad', onclick: function (e) { e.preventDefault(); navigeer({ themas: true }); } }, [
+      el('div', { class: 'bk-kaart-kop' }, [el('span', { class: 'bk-icoon bk-icoon-wit' }, [icoon('M3 6h9M16 6h1M3 10h3M10 10h7M3 14h10'), ]),
+        el('h3', { text: (K.geavanceerd && K.geavanceerd.naam) || 'Geavanceerd zoeken' })]),
+      el('span', { class: 'muted', text: (K.geavanceerd && K.geavanceerd.uitleg) || '' }),
+      el('span', { class: 'bk-verder', text: 'Naar geavanceerd zoeken →' })
+    ]));
+    doel.appendChild(alleDocumentenKnop());
+    blok.appendChild(el('p', { class: 'ow-noot', text: 'Proef (indeling K, naar het ontwerp “Onderwerpen zoeken voor burgers”): elk onderwerp bundelt een of meer ' +
+      'subonderwerpen van indeling I. Het getal is het aantal regels daaronder op deze locatie; de getallen tellen niet op.' }));
+
+    lokaleArtikelen().then(function (alle) {
+      if (nr !== staat.volgnr || !isBurger() || staat.view.plan || staat.view.themas || staat.view.onderwerp || staat.view.vraag || staat.view.alles) return;
+      var l = blok.querySelector('.laden'); if (l) blok.removeChild(l);
+      var mis = misluktMelding(alle); if (mis) blok.insertBefore(mis, raster);
+      var tel = telBurger(alle);
+      zoekvak.vul(tel, telEigen(alle));
+      Object.keys(rijen).forEach(function (id) {
+        var n = tel[id].regels;
+        rijen[id].aantal.textContent = n ? nl(n) : '–';
+        rijen[id].a.title = n ? regelsTekst(n) + ' op deze locatie' : 'Geen regels hierover op deze locatie';
+        rijen[id].a.classList.toggle('bk-leeg', !n);
+      });
+    });
+  }
+
+  /** Welk gebied: de kop waaronder een regel staat bij "Per onderwerp" (zoals de legenda van de kaart). */
+  function gebiedVan(x) {
+    var a = x.art, doc = x.hoofd;
+    if (doc.bestuurslaag === 'rijk') return { sleutel: '~rijk', titel: 'Landelijke regels', volg: 3 };
+    if (a.wro && a.wro.bestemming) return { sleutel: 'b|' + a.wro.bestemming, titel: 'Regels voor de bestemming ' + hoofdletter(a.wro.bestemming), naam: a.wro.bestemming, volg: 1 };
+    var ga = ((a.kenmerken && a.kenmerken.gebiedsaanwijzingen) || []).filter(function (g) { return g.naam; })[0];
+    if (ga) return { sleutel: 'g|' + ga.naam, titel: 'Regels voor ' + ga.naam.charAt(0).toLowerCase() + ga.naam.slice(1), naam: ga.naam, volg: 1 };
+    var wg = (a.locaties || []).filter(function (l) { return l.naam && String(l.id).indexOf('.ambtsgebied.') < 0 && l.soort !== 'norm'; })[0];
+    if (wg) return { sleutel: 'w|' + wg.naam, titel: 'Regels voor ' + wg.naam, naam: wg.naam, volg: 1 };
+    var wie = { gemeente: 'de gemeente', provincie: 'de provincie', waterschap: 'het waterschap' }[doc.bestuurslaag] || 'het bevoegd gezag';
+    return { sleutel: '0|' + doc.bestuurslaag, titel: 'Algemene regels van ' + wie, volg: 0 };
+  }
+
+  function gezagVan(x) {
+    var doc = x.hoofd, laag = hoofdletter(doc.bestuurslaag || (doc.bron_type === 'wro' ? 'gemeente' : ''));
+    return { sleutel: (doc.bestuurslaag === 'rijk' ? '9|' : '0|') + doc.bron_id, titel: laag, doc: doc.regeling || '(zonder titel)', volg: doc.bestuurslaag === 'rijk' ? 3 : 0 };
+  }
+
+  /** Een burgeronderwerp: tabs Regels en Over deze locatie, regels per gebied of per bevoegd gezag. */
+  function toonPlanBurger(id, nr) {
+    var o = K_PER_ID[id], doel = $('resultaat');
+    if (!o) { navigeer({}); return; }
+    doel.appendChild(el('nav', { class: 'bk-kruimel', 'aria-label': 'Kruimelpad' }, [
+      el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({}); }, text: 'Onderwerpen' }), el('span', { 'aria-hidden': 'true', text: '›' }),
+      el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({}); }, text: o.groep.naam }), el('span', { 'aria-hidden': 'true', text: '›' }),
+      el('span', { 'aria-current': 'page', text: o.naam })
+    ]));
+    doel.appendChild(el('div', { class: 'res-kop' }, [el('h1', { text: o.naam })]));
+    var badge = el('span', { class: 'bk-badge', hidden: true });
+    var tabRegels = el('button', { type: 'button', role: 'tab', class: 'bk-tab', id: 'bk-tab-regels', 'aria-controls': 'bk-paneel-regels' }, ['Regels']);
+    var tabLoc = el('button', { type: 'button', role: 'tab', class: 'bk-tab', id: 'bk-tab-loc', 'aria-controls': 'bk-paneel-loc' }, ['Over deze locatie', badge]);
+    var tabs = el('div', { class: 'bk-tabs', role: 'tablist', 'aria-label': 'Weergave' }, [tabRegels, tabLoc]);
+    var paneelR = el('div', { role: 'tabpanel', id: 'bk-paneel-regels', class: 'bk-paneel', 'aria-labelledby': 'bk-tab-regels' });
+    var paneelL = el('div', { role: 'tabpanel', id: 'bk-paneel-loc', class: 'bk-paneel', 'aria-labelledby': 'bk-tab-loc', hidden: true });
+    function kiesTab(t) {
+      staat.view.tab = t === 'locatie' ? 'locatie' : undefined;
+      tabRegels.setAttribute('aria-selected', t === 'locatie' ? 'false' : 'true');
+      tabLoc.setAttribute('aria-selected', t === 'locatie' ? 'true' : 'false');
+      tabRegels.tabIndex = t === 'locatie' ? -1 : 0; tabLoc.tabIndex = t === 'locatie' ? 0 : -1;
+      paneelR.hidden = t === 'locatie'; paneelL.hidden = t !== 'locatie';
+    }
+    tabRegels.addEventListener('click', function () { kiesTab('regels'); });
+    tabLoc.addEventListener('click', function () { kiesTab('locatie'); });
+    tabs.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var naar = paneelR.hidden ? 'regels' : 'locatie';
+      kiesTab(naar); (naar === 'locatie' ? tabLoc : tabRegels).focus();
+    });
+    doel.appendChild(tabs);
+    doel.appendChild(paneelR);
+    doel.appendChild(paneelL);
+    kiesTab(staat.view.tab === 'locatie' ? 'locatie' : 'regels');
+    var laden = el('p', { class: 'laden', text: 'Regels over dit onderwerp zoeken…' });
+    paneelR.appendChild(laden);
+    vulLocatieTab(paneelL, badge);
+
+    lokaleArtikelen().then(function (alle) {
+      if (nr !== staat.volgnr || staat.view.plan !== id || !isBurger()) return;
+      paneelR.removeChild(laden);
+      var mis = misluktMelding(alle); if (mis) paneelR.appendChild(mis);
+      var xs = alle.filter(function (x) { return !isBeleid(x.hoofd) && inPlan(o, x); });
+      var per = staat.view.per === 'gezag' ? 'gezag' : 'gebied';
+
+      var telling = el('span', { class: 'bk-telling' });
+      var knopG = el('button', { type: 'button', role: 'radio', class: 'bk-seg', text: 'Per onderwerp', title: 'Per gebied op de kaart: waar de regel geldt' });
+      var knopB = el('button', { type: 'button', role: 'radio', class: 'bk-seg', text: 'Per bevoegd gezag', title: 'Per overheid en document' });
+      var seg = el('div', { class: 'bk-segment', role: 'radiogroup', 'aria-label': 'Indeling van de artikelen' }, [knopG, knopB]);
+      var aan = staat.weergave !== 'juridisch';
+      var schakel = el('input', { type: 'checkbox', role: 'switch', class: 'bk-switch-invoer', id: 'bk-begrijpelijk' });
+      schakel.checked = aan;
+      var schakelaar = el('label', { class: 'bk-switch', for: 'bk-begrijpelijk' }, [schakel, el('span', { class: 'bk-switch-baan', 'aria-hidden': 'true' }, [el('span', { class: 'bk-switch-knop' })]),
+        el('span', { text: 'Begrijpelijke taal' })]);
+      schakel.addEventListener('change', function () {
+        zetWeergave(schakel.checked ? 'begrijpelijk' : 'juridisch');
+        schrijfUrl({ x: staat.loc.x, y: staat.loc.y, label: staat.loc.label }, true);
+        noot.hidden = !schakel.checked;
+      });
+      var noot = el('p', { class: 'bk-noot', hidden: !aan, text: 'Uitleg in gewone taal (concept). De juridische tekst is bindend; waar nog geen uitleg is, staat die tekst er.' });
+      paneelR.appendChild(el('div', { class: 'bk-balk' }, [telling, seg]));
+      paneelR.appendChild(el('div', { class: 'bk-balk bk-balk-rechts' }, [schakelaar]));
+      paneelR.appendChild(noot);
+      var groepen = el('div', { class: 'bk-groepen' });
+      paneelR.appendChild(groepen);
+      paneelR.appendChild(el('p', { class: 'bk-niet', }, ['Niet gevonden wat u zoekt? ',
+        el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ themas: true }); }, text: 'Bekijk alle onderwerpen' })]));
+
+      function teken() {
+        knopG.setAttribute('aria-checked', per === 'gebied' ? 'true' : 'false');
+        knopB.setAttribute('aria-checked', per === 'gezag' ? 'true' : 'false');
+        leeg(groepen);
+        telling.textContent = xs.length === 1 ? '1 artikel gevonden' : nl(xs.length) + ' artikelen gevonden';
+        if (!xs.length) { groepen.appendChild(geenRegelsMelding()); return; }
+        var map = {}, volgorde = [];
+        xs.forEach(function (x) {
+          x.art._bron = x.doc.bron_id;
+          var g = per === 'gezag' ? gezagVan(x) : gebiedVan(x);
+          if (!map[g.sleutel]) { map[g.sleutel] = { g: g, xs: [] }; volgorde.push(g.sleutel); }
+          map[g.sleutel].xs.push(x);
+        });
+        volgorde.sort(function (p, q) {
+          var a = map[p], b = map[q];
+          return a.g.volg - b.g.volg || b.xs.length - a.xs.length || (a.g.titel < b.g.titel ? -1 : 1);
+        });
+        volgorde.forEach(function (s) {
+          var g = map[s].g, kop = el('h2', { class: 'bk-groep-kop' });
+          if (g.naam) { var k = kleurVoorNaam(g.naam); kop.appendChild(el('span', { class: 'lk-staal', 'aria-hidden': 'true', style: 'background:' + k.vlak + ';border-color:' + k.rand })); }
+          kop.appendChild(el('span', {}, [g.titel, g.doc ? el('span', { class: 'bk-groep-doc', text: ' · ' + g.doc }) : null]));
+          kop.appendChild(el('span', { class: 'bk-groep-n mono', text: nl(map[s].xs.length) }));
+          var lijst = el('div', { class: 'artikelen bk-artikelen' });
+          map[s].xs.forEach(function (x) {
+            var e = artikelElement(x.art, x.doc), label = e.querySelector('.art-onderwerp');
+            if (label) {
+              // Bij Per onderwerp staat het gebied al in de kop: toon het document; bij Per bevoegd gezag het gebied.
+              var t = per === 'gezag' ? (gebiedVan(x).naam || '') : (x.doc.regeling || '');
+              label.textContent = t; label.title = t;
+            }
+            lijst.appendChild(e);
+          });
+          groepen.appendChild(el('section', { class: 'bk-groep' }, [kop, lijst]));
+        });
+      }
+      knopG.addEventListener('click', function () { per = 'gebied'; delete staat.view.per; teken(); });
+      knopB.addEventListener('click', function () { per = 'gezag'; staat.view.per = 'gezag'; teken(); });
+      teken();
+    });
+  }
+
+  /** Tab "Over deze locatie" van een onderwerp: wijzigingen, vergunningen en beleid. Alleen wat het register
+   *  weet; ontwerpbesluiten en vergunningen staan (nog) niet in de datalaag, en dat staat er dan ook. */
+  function vulLocatieTab(doel, badge) {
+    var docs = staat.docs || [];
+    var wijz = [];
+    docs.forEach(function (d) {
+      (d.aanvullend || []).forEach(function (v) { wijz.push({ soort: 'voorbescherming', doc: v, hoofd: d }); });
+      if (d.bron_type === 'wro' && d.onherroepelijk === false) wijz.push({ soort: 'wro', doc: d });
+    });
+    function kaartje(kleur, label, titel, onder, actie) {
+      return el('div', { class: 'bk-wijz bk-wijz-' + kleur }, [
+        el('span', { class: 'bk-wijz-label', text: label }),
+        el('b', { text: titel }),
+        el('span', { class: 'muted', text: onder }),
+        actie || null
+      ]);
+    }
+    var sW = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Wijzigingen' })]);
+    if (!wijz.length) sW.appendChild(el('p', { class: 'muted', text: 'Het register kent hier geen voorbeschermingsregels of plannen die nog niet onherroepelijk zijn. ' +
+      'Ontwerpen die ter inzage liggen staan nog niet in de datalaag.' }));
+    wijz.forEach(function (w) {
+      sW.appendChild(w.soort === 'voorbescherming'
+        ? kaartje('geel', 'Voorbeschermingsregels · gelden al', w.doc.regeling || 'Voorbeschermingsregels',
+            hoofdletter(w.doc.bestuurslaag || '') + ' · bij ' + (w.hoofd.regeling || 'het hoofddocument'),
+            el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ alles: true }); }, text: 'Bekijk in alle documenten →' }))
+        : kaartje('geel', 'Vastgesteld · nog niet onherroepelijk', w.doc.regeling || 'Bestemmingsplan',
+            'Bestemmingsplan' + (w.doc.dossierstatus ? ' · ' + w.doc.dossierstatus : ''), null));
+    });
+    badge.hidden = !wijz.length;
+    badge.textContent = wijz.length === 1 ? '1 wijziging' : nl(wijz.length) + ' wijzigingen';
+    doel.appendChild(sW);
+    doel.appendChild(el('section', { class: 'bk-sectie' }, [
+      el('h2', { text: 'Vergunningen' }),
+      el('p', { class: 'muted' }, ['Verleende vergunningen staan nog niet in deze zandbak. Ze staan per gemeente in het ',
+        el('a', { href: 'https://omgevingsvergunning-register.nl/', rel: 'noopener', text: 'omgevingsvergunningregister' }), '.'])
+    ]));
+    var beleid = docs.filter(isBeleid);
+    var sB = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Beleid' }),
+      el('p', { class: 'muted', text: 'Visies en programma’s binden de overheid, niet u rechtstreeks.' })]);
+    if (beleid.length) sB.appendChild(el('ul', { class: 'bk-beleid blad' }, beleid.slice(0, 4).map(function (d) {
+      return el('li', {}, [el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ alles: true }); }, text: d.regeling || '(zonder titel)' }),
+        el('span', { class: 'muted', text: hoofdletter(d.bestuurslaag || '') })]);
+    }).concat(beleid.length > 4 ? [el('li', {}, [el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ alles: true }); },
+      text: 'Nog ' + (beleid.length - 4) + ' visies en programma’s' })])] : [])));
+    else sB.appendChild(el('p', { class: 'muted', text: 'Geen visies of programma’s op deze locatie.' }));
+    doel.appendChild(sB);
+  }
+
+  /** Geavanceerd zoeken: de thema's van I als uitklaplijst, voor professionals. */
+  function toonThemasBurger(nr) {
+    var doel = $('resultaat');
+    doel.appendChild(el('a', { class: 'terug', href: '#', onclick: function (e) { e.preventDefault(); navigeer({}); } }, [icoon('M12 5l-5 5 5 5'), 'Terug naar onderwerpen']));
+    doel.appendChild(el('div', { class: 'res-kop' }, [el('h1', { text: 'Alle onderwerpen' }),
+      el('p', { class: 'muted', text: 'Regels en beleid op deze locatie, per thema.' })]));
+    var filter = el('input', { type: 'search', class: 'sub-zoek bt-zoek', placeholder: 'Zoek op begrip, activiteit of artikel', 'aria-label': 'Zoek in onderwerpen' });
+    doel.appendChild(filter);
+    var open = { 'i-bouwen': true };
+    var lijst = el('ul', { class: 'bt-lijst blad' });
+    var knopOpen = el('button', { type: 'button', class: 'knop knop-licht', text: 'Alles uitklappen' });
+    var knopDicht = el('button', { type: 'button', class: 'knop knop-licht', text: 'Alles inklappen' });
+    doel.appendChild(el('div', { class: 'bt-kop' }, [el('h2', { text: 'Thema’s' }), el('div', { class: 'bt-knoppen' }, [knopOpen, knopDicht])]));
+    doel.appendChild(lijst);
+    var tel = null;
+    function teken() {
+      var q = RomThema.kleinTekst(filter.value.trim());
+      leeg(lijst);
+      RomThema.I.tegels.forEach(function (tg) {
+        var subs = tg.subs.filter(function (s) {
+          return !q || RomThema.kleinTekst(s.naam).indexOf(q) >= 0 || (s.zoek || []).some(function (z) { return RomThema.kleinTekst(z).indexOf(q) >= 0; });
+        });
+        if (q && !subs.length && RomThema.kleinTekst(tg.naam).indexOf(q) < 0) return;
+        var isOpen = !!open[tg.id] || !!q, n = tel ? (tel.regels[tg.id] || 0) : null;
+        var kop = el('button', { type: 'button', class: 'bt-tegel', 'aria-expanded': isOpen ? 'true' : 'false', onclick: function () { open[tg.id] = !open[tg.id]; teken(); } }, [
+          el('span', { class: 'bt-pijl', 'aria-hidden': 'true', text: isOpen ? '▾' : '▸' }),
+          el('span', { class: 'ow-tegel-icoon' }, [RomThema.icoon(tg.id, 20)]),
+          el('span', { class: 'bt-naam', text: tg.naam }),
+          n === null ? null : el('span', { class: 'bt-n mono', text: n ? nl(n) : 'geen' })
+        ]);
+        var li = el('li', { class: 'bt-item' }, [kop]);
+        if (isOpen) li.appendChild(el('ul', { class: 'bt-subs' }, subs.map(function (s) {
+          var m = tel ? (tel.regels[tg.id + '/' + s.id] || 0) : null;
+          return el('li', {}, [el('a', { href: '#', class: m === 0 ? 'bk-leeg' : null, onclick: function (e) { e.preventDefault(); navigeer({ onderwerp: tg.id, sub: s.id }); } }, [
+            el('span', { text: s.naam }), m === null ? null : el('span', { class: 'bk-aantal mono', text: m ? nl(m) : '–' })])]);
+        })));
+        lijst.appendChild(li);
+      });
+    }
+    knopOpen.addEventListener('click', function () { RomThema.I.tegels.forEach(function (t) { open[t.id] = true; }); teken(); });
+    knopDicht.addEventListener('click', function () { open = {}; teken(); });
+    filter.addEventListener('input', teken);
+    teken();
+    lokaleArtikelen().then(function (alle) {
+      if (nr !== staat.volgnr || !staat.view.themas) return;
+      tel = telEigen(alle);
+      teken();
+    });
   }
 
   function toonOnderwerpenEigen(nr) {
@@ -4701,21 +5268,21 @@
   // puntkomma in de opsomming van F.
   var UITLEG = {
     pad: { titel: 'A · Opschriftpad', delen: [
-      ['Tegels', 'De twaalf onderwerpen van Regels op maat.'],
+      ['Tegels', 'De twaalf onderwerpen van de digitale zandbak.'],
       ['Onderwerp', 'Alleen uit de kopjes boven het artikel: hoofdstuk, afdeling en paragraaf. Het register zet die kopjes met ' +
         'vaste regels om naar een onderwerp en een subonderwerp. Het thema dat de overheid aan haar regels gaf telt niet mee.'],
       ['Bestemmingsplannen', BESTEMMINGSPLANNEN],
       ['Let op', 'Een artikel met kopjes die niets over het onderwerp zeggen, blijft niet ingedeeld.']
     ] },
     imow: { titel: 'B · IMOW-thema', delen: [
-      ['Tegels', 'De twaalf onderwerpen van Regels op maat.'],
+      ['Tegels', 'De twaalf onderwerpen van de digitale zandbak.'],
       ['Onderwerp', 'Thema van juridische regel. Thema’s van leden tellen bij het Artikel, brede thema’s (milieu, ' +
         'procedures, planologisch gebruik) tellen alleen als er geen specifieker thema is. Er zijn geen subonderwerpen.'],
       ['Let op', 'Het thema is niet verplicht. Provincies, waterschappen en het Rijk geven het bijna altijd, gemeenten zelden; ' +
         'een omgevingsplan blijft hier daarom vaak leeg. Bestemmingsplannen hebben geen IMOW-annotatie.']
     ] },
     hybride: { titel: 'C · Hybride: opschriftpad-met-IMOW-thema-fallback', delen: [
-      ['Tegels', 'De twaalf onderwerpen van Regels op maat, zoals Bouwen en wonen en Natuur, bomen en landschap.'],
+      ['Tegels', 'De twaalf onderwerpen van de digitale zandbak, zoals Bouwen en wonen en Natuur, bomen en landschap.'],
       ['Onderwerp', 'Eerst via opschriftpad. Als het opschriftpad nietszeggend is (bijvoorbeeld ‘Algemene bepalingen’), ' +
         'dan via IMOW-thema. Subonderwerp werkt alleen bij het opschriftpad.'],
       ['Bestemmingsplannen', BESTEMMINGSPLANNEN],
@@ -4748,7 +5315,7 @@
         'activiteiten en gebiedsaanwijzingen heeft geleid tot een lijst die niet bestaat in de standaarden.']
     ] },
     hybride_verfijnd: { titel: 'G · Hybride met derde niveau', delen: [
-      ['Tegels', 'De twaalf onderwerpen van Regels op maat, zoals Bouwen en wonen en Natuur, bomen en landschap.'],
+      ['Tegels', 'De twaalf onderwerpen van de digitale zandbak, zoals Bouwen en wonen en Natuur, bomen en landschap.'],
       ['Onderwerp', 'Zoals bij C: eerst via opschriftpad, en als het opschriftpad nietszeggend is via IMOW-thema.'],
       ['Derde niveau', ['Staan er na het kiezen van een subonderwerp nog meer dan tien regels, dan kiest u verder op:',
         'het kopje direct boven het artikel;',
@@ -4769,6 +5336,24 @@
       ['Bestemmingsplannen', BESTEMMINGSPLANNEN],
       ['Let op', 'Omdat een artikel onder meer tegels staat, tellen de tegels niet op. De trefwoorden vanuit de namen van ' +
         'activiteiten en gebiedsaanwijzingen heeft geleid tot een lijst die niet bestaat in de standaarden.']
+    ] },
+    burger: { titel: 'K · Onderwerpen voor burgers, bovenop indeling I', delen: [
+      ['Herkomst', 'Het ontwerp ‘Onderwerpen zoeken voor burgers’ (2026-12-09): een eerste scherm voor inwoners, met een kaart ' +
+        '‘Over deze locatie’, een zoekveld dat synoniemen kent, ‘Veel gezocht’ en vijf groepen onderwerpen.'],
+      ['Onderwerpen', 'Vijf groepen (Uw huis en tuin, Energie, Gebruik van uw woning, Bedrijf, In uw omgeving) met elk vier of vijf ' +
+        'onderwerpen in de woorden van een inwoner, zoals ‘Aanbouw, schuur of dakkapel’.'],
+      ['Indeling', ['Een onderwerp bundelt een of meer subonderwerpen van indeling I. De artikelen worden dus ingedeeld als bij I; ' +
+        'een onderwerp telt de regels onder al zijn subonderwerpen samen. Soms komen er regels uit een ander subonderwerp bij, ' +
+        'alleen als ze over hetzelfde gaan:',
+        'bij Aanbouw, schuur of dakkapel de regels over bouwen in het beschermd gezicht, bij monumenten en bij archeologie;',
+        'bij Warmtepomp of airco de geluidsregels voor installaties;',
+        'bij Bodemenergie de regels over boren in grondwaterbeschermingsgebieden.']],
+      ['Resultaten', 'Per onderwerp: gegroepeerd naar het gebied waar de regel geldt (de bestemming, de gebiedsaanwijzing of ' +
+        'het werkingsgebied), met dezelfde kleur als op de kaart; algemene regels eerst, landelijke regels als laatste. Per ' +
+        'bevoegd gezag: per overheid en document. De schakelaar Begrijpelijke taal toont de uitleg waar die er is.'],
+      ['Geavanceerd zoeken', 'Voor bedrijven, adviseurs en beleidsmakers: de twaalf thema’s met hun subonderwerpen, precies die van indeling I.'],
+      ['Let op', 'Een onderwerp met meer subonderwerpen vindt meer, maar geeft een langere lijst. De benchmark meet die ruil. ' +
+        'Ontwerpbesluiten en verleende vergunningen staan nog niet in de datalaag; de tab Over deze locatie zegt dat er ook bij.']
     ] },
     werk: { titel: 'J · Werkzaamheden, bovenop indeling I', delen: [
       ['Ingang', 'Geen onderwerpen maar werkzaamheden, in de woorden van wie iets wil doen: ‘Een aanbouw, serre of veranda bouwen’, ' +
@@ -4853,6 +5438,7 @@
       if (!$('indeling-uitleg').hidden) tekenUitleg();
       // Andere tegelset: een gekozen tegel bestaat daar niet, dus terug naar het overzicht.
       if (staat.view.onderwerp && !RomThema.inSet(staat.view.onderwerp, tegelset())) staat.view = {};
+      if (!isBurger() && (staat.view.plan || staat.view.themas)) staat.view = {};
       if (!staat.loc) return;
       schrijfUrl({ x: staat.loc.x, y: staat.loc.y, label: staat.loc.label }, true);
       if (staat.docs) toon(staat.volgnr);
@@ -4862,6 +5448,14 @@
   /** Keuzemenu's Navigatie en Kaartpaneel. replaceState: net als de indeling een andere bril
    *  op dezelfde plek. Het kaartpaneel wisselt zonder dat de lijst opnieuw getekend wordt. */
   function initSchermKeuzes() {
+    // Telefoon, Geavanceerd: de keuzes klappen in, anders bedekken ze de helft van het scherm.
+    var vouw = $('contextVouw');
+    if (IS_TELEFOON) $('context').classList.add('dicht');
+    vouw.addEventListener('click', function () {
+      var dicht = $('context').classList.toggle('dicht');
+      vouw.setAttribute('aria-expanded', String(!dicht));
+      vouw.lastChild.textContent = dicht ? '▾' : '▴';
+    });
     var nav = $('nav'), pan = $('paneel');
     staat.nav = navUitUrl(); staat.paneel = paneelUitUrl();
     nav.value = staat.nav; pan.value = staat.paneel;
@@ -4900,6 +5494,12 @@
       bewaar();
       if (staat.docs) toon(staat.volgnr);
     });
+    staat.stijl = stijlUitUrl(); zetStijl();
+    $('dso').addEventListener('change', function () {
+      staat.stijl = $('dso').checked ? 'dso' : STANDAARD_STIJL;
+      zetStijl();
+      bewaar();
+    });
     staat.modus = modusUitUrl(); zetModus();
     Array.prototype.forEach.call(document.querySelectorAll('input[name="modus"]'), function (r) {
       r.addEventListener('change', function () {
@@ -4917,12 +5517,14 @@
         staat.documenten !== STANDAARD_DOCUMENTEN || staat.vraagvenster !== STANDAARD_VRAAGVENSTER ||
         staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS;
       staat.delen = STANDAARD_DELEN; zetDelen();
+      staat.stijl = STANDAARD_STIJL; zetStijl();
       staat.indeling = STANDAARD_INDELING; $('indeling').value = staat.indeling;
       staat.nav = STANDAARD_NAV; nav.value = STANDAARD_NAV;
       staat.documentkeuze = null; staat.documenten = STANDAARD_DOCUMENTEN; zetDocumentenMenu();
       staat.vraagvenster = STANDAARD_VRAAGVENSTER; vv.checked = STANDAARD_VRAAGVENSTER === 'aan';
       staat.instructieregels = STANDAARD_INSTRUCTIEREGELS; ir.value = STANDAARD_INSTRUCTIEREGELS;
       if (staat.view.onderwerp && !RomThema.inSet(staat.view.onderwerp, tegelset())) staat.view = {};
+      if (staat.view.plan || staat.view.themas) staat.view = {};
       if (staat.paneel !== STANDAARD_PANEEL) { pan.value = STANDAARD_PANEEL; pan.dispatchEvent(new Event('change')); }
       return anders;
     }
@@ -5110,6 +5712,7 @@
       staat.delen = delenUitUrl(); zetDelen();
       staat.instructieregels = instructieregelsUitUrl(); $('instructieregels').value = staat.instructieregels;
       staat.modus = modusUitUrl(); zetModus();
+      staat.stijl = stijlUitUrl(); zetStijl();
       if (staat.loc && staat.docs && loc.x === staat.loc.x && loc.y === staat.loc.y) {
         staat.view = viewUitUrl();
         toon(staat.volgnr);

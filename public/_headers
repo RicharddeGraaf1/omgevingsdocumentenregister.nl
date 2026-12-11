@@ -21,11 +21,12 @@
 # Regels op maat: eigen CSP. De kaart haalt adressen en percelen bij PDOK
 # (api.pdok.nl) en tegels bij service.pdok.nl; <ocd-regeltekst> zet zijn CSS als
 # <style> in zijn shadow root, vandaar style-src 'unsafe-inline'. script-src
-# blijft strikt 'self'. De "!" haalt eerst de algemene CSP van /* weg — twee
+# blijft strikt 'self'. cdn.dso-toolkit.nl: de schakelaar DSO-toolkit-gebaseerd laadt daar de
+# stylesheet en het lettertype van de toolkit (alleen CSS, geen scripts). De "!" haalt eerst de algemene CSP van /* weg — twee
 # CSP-headers zouden allebei gelden en elkaar dichtzetten. Idem Permissions-Policy:
 # de knop Mijn locatie (gps) heeft geolocation=(self) nodig, de rest van de site niet.
 /regels-op-maat/*
   ! Content-Security-Policy
   ! Permissions-Policy
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://service.pdok.nl; connect-src 'self' https://api.pdok.nl; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.dso-toolkit.nl; font-src https://fonts.gstatic.com https://cdn.dso-toolkit.nl; img-src 'self' data: blob: https://service.pdok.nl; connect-src 'self' https://api.pdok.nl; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

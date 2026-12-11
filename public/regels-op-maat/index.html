@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Regels op maat · Omgevingsdocumentenregister</title>
-<meta name="description" content="Welke regels gelden op een adres of perceel? Prototype van omgevingsdocumentenregister.nl — onafhankelijk, geen officiële overheidsbron.">
+<title>Digitale zandbak · Omgevingsdocumentenregister</title>
+<meta name="description" content="Welke regels gelden op een adres of perceel? De digitale zandbak van omgevingsdocumentenregister.nl: een experimentele omgeving, geen productie — onafhankelijk, geen officiële overheidsbron.">
 <link rel="canonical" href="https://omgevingsdocumentenregister.nl/regels-op-maat/">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
      overrulet de zone-TTL de _headers en draait men anders 4 uur de oude versie. -->
 <link rel="stylesheet" href="/vendor/ol/ol.css?v=10.10.0">
 <link rel="stylesheet" href="/stijl.css?v=2026-09-16b">
-<link rel="stylesheet" href="/regels-op-maat/rom.css?v=2026-12-07d">
+<link rel="stylesheet" href="/regels-op-maat/rom.css?v=2026-12-11b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='3' width='24' height='26' rx='2' fill='%23fff' stroke='%23bfc5d2'/><rect x='9' y='10' width='14' height='2.5' fill='%23262a33'/><rect x='9' y='15' width='11' height='2.5' fill='%23262a33'/><rect x='9' y='20' width='8' height='2.5' fill='%234256b8'/></svg>">
 </head>
 <body>
@@ -35,7 +35,7 @@
     <a href="/vragenbomen">Vragenbomen</a>
     <a href="/landelijk-beeld">Landelijk beeld</a>
     <a href="/over-het-register">Over</a>
-    <a href="/regels-op-maat/" aria-current="page">Regels op maat <span class="proto">prototype</span></a>
+    <a href="/regels-op-maat/" aria-current="page">Digitale zandbak <span class="proto">experimenteel</span></a>
   </nav>
   <button class="thema-knop" type="button" id="themaKnop" aria-live="polite"><span aria-hidden="true">◐</span> <span class="tt-label">Thema</span></button>
 </header>
@@ -45,6 +45,7 @@
     <label class="modus-keuze" title="Alleen locatie en weergave, met de standaardinstellingen"><input type="radio" name="modus" value="standaard" checked> Standaard</label>
     <label class="modus-keuze" title="Ook de keuzes voor indeling, navigatie, documenten, vraagvenster en kaartpaneel"><input type="radio" name="modus" value="geavanceerd"> Geavanceerd</label>
   </span>
+  <button type="button" class="context-pil context-vouw" id="contextVouw" aria-expanded="false" aria-controls="context">Keuzes <span aria-hidden="true">▾</span></button>
   <span class="context-pil">
     <span class="label">Locatie</span>
     <b id="context-locatie"></b>
@@ -66,6 +67,7 @@
       <option value="direct">H · Tegels van E, alleen subonderwerpen, activiteit een niveau lager</option>
       <option value="eigen">I · Eigen onderwerpen en subonderwerpen, in gewone taal</option>
       <option value="werk">J · Werkzaamheden, bovenop indeling I</option>
+      <option value="burger">K · Onderwerpen voor burgers, bovenop indeling I</option>
     </select>
     <button type="button" class="pil-knop info-knop" id="indeling-info" aria-expanded="false" aria-controls="indeling-uitleg"
             aria-label="Hoe werkt deze indeling?" title="Hoe werkt deze indeling?">
@@ -91,6 +93,7 @@
   <span class="context-pil vink-pil geavanceerd-optie">
     <label class="vink" title="Het zoekveld op trefwoorden boven de onderwerpen (bij A-H: de vraag met Zoek regels)"><input type="checkbox" id="vraagvenster" checked> Zoekveld</label>
     <label class="vink" title="De knop Delen, voor een link naar precies deze pagina"><input type="checkbox" id="delen" checked> Delen</label>
+    <label class="vink" title="Proef: dezelfde schermen in de stijl van de DSO Toolkit, het ontwerpsysteem van het Digitaal Stelsel Omgevingswet. De stylesheet komt van het CDN van de toolkit."><input type="checkbox" id="dso"> DSO-toolkit-gebaseerd</label>
   </span>
   <span class="context-pil indeling-pil geavanceerd-optie">
     <label class="label" for="instructieregels" title="Instructieregels (IMOW-regeltype) binden de overheid, niet u. Een artikel met daarnaast een regel voor iedereen of een omgevingswaarde blijft altijd staan.">Instructieregels</label>
@@ -123,6 +126,7 @@
   <main class="lijst" id="lijst" tabindex="-1">
     <div class="zoek" id="zoek">
       <div class="start" id="start">
+        <p class="zandbak-melding"><b>Digitale zandbak</b> · een experimentele omgeving om ideeën te proberen, geen productie</p>
         <h1>Welke regels gelden op uw locatie?</h1>
         <p class="muted">Zoek op adres of perceelnummer, of klik op de kaart. U ziet de omgevingsdocumenten die daar gelden, per onderwerp, tot op het artikel.</p>
       </div>
@@ -147,7 +151,8 @@
       <p><strong>Een vindmiddel, geen bron van recht.</strong> Voor de rechtsgeldige tekst geldt de bekendmaking in het
       Gemeenteblad, Provinciaal blad, Waterschapsblad of de Staatscourant. Ontbrekende of lege onderdelen zijn meestal
       zo gepubliceerd, niet weggelaten.</p>
-      <p>Regels op maat is een prototype van het register: onafhankelijk, niet verbonden aan of namens enige overheid.
+      <p>De digitale zandbak is een experimentele omgeving van het register, geen productie: hier proberen we indelingen en
+      schermen uit. Onafhankelijk, niet verbonden aan of namens enige overheid.
       Regels uit het DSO via de eigen datalaag van het register; adressen, percelen en achtergrondkaart van PDOK.</p>
     </footer>
   </main>
@@ -188,9 +193,10 @@
 <script src="/vendor/ocd-regeltekst.js?v=2026-09-16b"></script>
 <script src="/regels-op-maat/indeling-i.js?v=2026-11-18b"></script>
 <script src="/regels-op-maat/werkzaamheden.js?v=2026-12-09a"></script>
+<script src="/regels-op-maat/indeling-k.js?v=2026-12-11a"></script>
 <script src="/regels-op-maat/meest-gekozen.js?v=2026-12-09a"></script>
 <script src="/regels-op-maat/thema.js?v=2026-11-20a"></script>
 <script src="/regels-op-maat/kaart.js?v=2026-11-13a"></script>
-<script src="/regels-op-maat/app.js?v=2026-12-07d"></script>
+<script src="/regels-op-maat/app.js?v=2026-12-11b"></script>
 </body>
 </html>

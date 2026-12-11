@@ -3,4 +3,7 @@
 # Pages Functions (/api/*) gaan hier vóór — die matchen eerder dan deze regel.
 # Regels op maat is een eigen pagina (public/regels-op-maat/), geen SPA-route.
 /regels-op-maat  /regels-op-maat/  301
+# De digitale zandbak (naam sinds 2026-12-11) woont op /regels-op-maat/; gedeelde links blijven zo werken.
+/digitale-zandbak  /regels-op-maat/  301
+/digitale-zandbak/  /regels-op-maat/  301
 /*  /index.html  200
