@@ -30,7 +30,7 @@
   // Standaardstand (gebruiker 2026-11-25): kenmerkenpaneel bij het artikel. Het vraagvenster stond
   // toen uit; sinds 2026-12-07 staat het aan, want het is het zoekveld op trefwoorden (veranda, dakkapel).
   // Sinds 2026-12-07 (overleg gebruiker): Rijk standaard mee, en het zoekveld op trefwoorden standaard aan.
-  var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'aan', STANDAARD_INSTRUCTIEREGELS = 'verbergen';
+  var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'aan', STANDAARD_INSTRUCTIEREGELS = 'verbergen', STANDAARD_LOCATIEKAART = 'aan';
   var STANDAARD_DOCUMENTEN = 'totaal';
   // Telefoon (gebruiker 2026-12-07): standaard de onderwerpenboom, de kaart in een eigen tab, zodat
   // er geen lange pagina is om door te scrollen. Bepaald bij het laden; een link zonder ?nav= volgt
@@ -39,7 +39,7 @@
   var STANDAARD_NAV = IS_TELEFOON ? 'boom' : 'tegels';
   // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei aan.
   var STANDAARD_DELEN = 'aan';
-  var staat = { stijl: 'eigen', loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
+  var staat = { stijl: 'eigen', loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, locatiekaart: STANDAARD_LOCATIEKAART, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
 
   //   pad      alleen de kopjes boven het artikel — onderwerp én subcategorie
   //   imow     alleen het IMOW-thema van de juridische regels — geen subcategorie
@@ -90,6 +90,9 @@
   // met Zoek regels, bij I de wegwijzer. Een link met ?vraag= werkt ook als het uit staat.
   var VRAAGVENSTERS = { aan: 1, uit: 1 };
   function metVraagvenster() { return staat.vraagvenster !== 'uit'; }
+  // Kaart "Over deze locatie" aan of uit (gebruiker 2026-12-11): het venster bovenaan het eerste scherm van K.
+  // Uit is een proef: K beantwoordt de bouwhoogte daar, dus die staat dan nergens meer op dat scherm.
+  function metLocatiekaart() { return staat.locatiekaart !== 'uit'; }
   // Instructieregels tonen of verbergen (gebruiker 2026-11-27). Op het IMOW-regeltype per artikel:
   // instructieregels binden de overheid, niet de bezoeker. Omgevingswaarderegels blijven altijd
   // staan: een omgevingswaarde zegt wat hier geldt (gebruiker 2026-11-28). Een artikel met daarnaast
@@ -103,7 +106,7 @@
   // Standaard of geavanceerd (gebruiker 2026-11-25). Standaard toont alleen locatie en weergave en
   // gebruikt de standaardinstellingen; geavanceerd toont alle keuzemenu's. Een link met een van
   // deze parameters opent geavanceerd, anders zou een gedeelde instelling onzichtbaar meegaan.
-  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'delen', 'instructieregels', 'stijl'];
+  var GEAVANCEERDE_PARAMS = ['indeling', 'nav', 'documentkeuze', 'documenten', 'paneel', 'vraagvenster', 'locatiekaart', 'delen', 'instructieregels', 'stijl'];
   // DSO-toolkit-gebaseerd (gebruiker 2026-12-11): een vinkje onder Geavanceerd dat dezelfde schermen in de stijl van de
   // DSO Toolkit zet. De stylesheet komt van het CDN van de toolkit, alleen als het vinkje aan staat; de toolkit zelf
   // staat niet in deze repo (de toolkit staat hergebruik door derden alleen met toestemming toe). rom.css vertaalt
@@ -413,6 +416,7 @@
       if (staat.documenten !== STANDAARD_DOCUMENTEN) q.set('documenten', staat.documenten);
       if (staat.paneel !== STANDAARD_PANEEL) q.set('paneel', staat.paneel);
       if (staat.vraagvenster !== STANDAARD_VRAAGVENSTER) q.set('vraagvenster', staat.vraagvenster);
+      if (staat.locatiekaart !== STANDAARD_LOCATIEKAART) q.set('locatiekaart', staat.locatiekaart);
       if (staat.delen !== STANDAARD_DELEN) q.set('delen', staat.delen);
       if (staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS) q.set('instructieregels', staat.instructieregels);
       if (staat.stijl !== STANDAARD_STIJL) q.set('stijl', staat.stijl);
@@ -578,6 +582,11 @@
   function vraagvensterUitUrl() {
     var v = new URLSearchParams(location.search).get('vraagvenster');
     return VRAAGVENSTERS[v] ? v : STANDAARD_VRAAGVENSTER;
+  }
+
+  function locatiekaartUitUrl() {
+    var v = new URLSearchParams(location.search).get('locatiekaart');
+    return v === 'aan' || v === 'uit' ? v : STANDAARD_LOCATIEKAART;
   }
 
   function delenUitUrl() {
@@ -1828,7 +1837,7 @@
   /** Het eerste scherm van K: locatie, zoeken, veel gezocht, onderwerpen per groep en Geavanceerd zoeken. */
   function toonOnderwerpenBurger(nr) {
     var doel = $('resultaat');
-    doel.appendChild(locatieKaart());
+    if (metLocatiekaart()) doel.appendChild(locatieKaart());
     doel.appendChild(el('div', { class: 'res-kop bk-kop' }, [
       el('h1', { text: 'Welke regels gelden voor uw plan?' }),
       el('p', { class: 'muted', text: 'Zoek op wat u wilt doen, of kies een onderwerp.' })
@@ -5486,6 +5495,13 @@
       bewaar();
       if (staat.docs) toon(staat.volgnr);
     });
+    var lk = $('locatiekaart');
+    staat.locatiekaart = locatiekaartUitUrl(); lk.checked = staat.locatiekaart === 'aan';
+    lk.addEventListener('change', function () {
+      staat.locatiekaart = lk.checked ? 'aan' : 'uit';
+      bewaar();
+      if (staat.docs) toon(staat.volgnr);
+    });
     var ir = $('instructieregels');
     staat.instructieregels = instructieregelsUitUrl(); ir.value = staat.instructieregels;
     ir.addEventListener('change', function () {
@@ -5515,13 +5531,14 @@
     function naarStandaard() {
       var anders = staat.indeling !== STANDAARD_INDELING || staat.nav !== STANDAARD_NAV || !!staat.documentkeuze ||
         staat.documenten !== STANDAARD_DOCUMENTEN || staat.vraagvenster !== STANDAARD_VRAAGVENSTER ||
-        staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS;
+        staat.locatiekaart !== STANDAARD_LOCATIEKAART || staat.instructieregels !== STANDAARD_INSTRUCTIEREGELS;
       staat.delen = STANDAARD_DELEN; zetDelen();
       staat.stijl = STANDAARD_STIJL; zetStijl();
       staat.indeling = STANDAARD_INDELING; $('indeling').value = staat.indeling;
       staat.nav = STANDAARD_NAV; nav.value = STANDAARD_NAV;
       staat.documentkeuze = null; staat.documenten = STANDAARD_DOCUMENTEN; zetDocumentenMenu();
       staat.vraagvenster = STANDAARD_VRAAGVENSTER; vv.checked = STANDAARD_VRAAGVENSTER === 'aan';
+      staat.locatiekaart = STANDAARD_LOCATIEKAART; lk.checked = STANDAARD_LOCATIEKAART === 'aan';
       staat.instructieregels = STANDAARD_INSTRUCTIEREGELS; ir.value = STANDAARD_INSTRUCTIEREGELS;
       if (staat.view.onderwerp && !RomThema.inSet(staat.view.onderwerp, tegelset())) staat.view = {};
       if (staat.view.plan || staat.view.themas) staat.view = {};
@@ -5709,6 +5726,7 @@
       zetDocumentenMenu();
       zetPaneelKlasse();
       staat.vraagvenster = vraagvensterUitUrl(); $('vraagvenster').checked = staat.vraagvenster === 'aan';
+      staat.locatiekaart = locatiekaartUitUrl(); $('locatiekaart').checked = staat.locatiekaart === 'aan';
       staat.delen = delenUitUrl(); zetDelen();
       staat.instructieregels = instructieregelsUitUrl(); $('instructieregels').value = staat.instructieregels;
       staat.modus = modusUitUrl(); zetModus();
