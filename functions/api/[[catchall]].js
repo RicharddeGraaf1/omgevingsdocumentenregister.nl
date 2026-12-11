@@ -38,6 +38,9 @@ const ALLOWED_PREFIXES = [
   '/v1/tiles',
   // Welke OW-objecten liggen op dit punt (voor "geldt op uw locatie").
   '/v1/viewer/objecten',
+  // Digitale zandbak, tab Over deze locatie: vergunningen rond een punt, per zaak gebundeld.
+  // Alleen /zaken: de lijst-, facet- en detailendpoints blijven dicht.
+  '/v1/vergunningen/zaken',
 ];
 
 export async function onRequest({ request, env, params }) {
