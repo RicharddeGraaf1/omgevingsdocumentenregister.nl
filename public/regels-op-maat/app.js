@@ -5448,6 +5448,14 @@
   /** Keuzemenu's Navigatie en Kaartpaneel. replaceState: net als de indeling een andere bril
    *  op dezelfde plek. Het kaartpaneel wisselt zonder dat de lijst opnieuw getekend wordt. */
   function initSchermKeuzes() {
+    // Telefoon, Geavanceerd: de keuzes klappen in, anders bedekken ze de helft van het scherm.
+    var vouw = $('contextVouw');
+    if (IS_TELEFOON) $('context').classList.add('dicht');
+    vouw.addEventListener('click', function () {
+      var dicht = $('context').classList.toggle('dicht');
+      vouw.setAttribute('aria-expanded', String(!dicht));
+      vouw.lastChild.textContent = dicht ? '▾' : '▴';
+    });
     var nav = $('nav'), pan = $('paneel');
     staat.nav = navUitUrl(); staat.paneel = paneelUitUrl();
     nav.value = staat.nav; pan.value = staat.paneel;
