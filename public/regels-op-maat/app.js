@@ -2032,25 +2032,107 @@
 
   /** Tab "Over deze locatie" van een onderwerp: wijzigingen, vergunningen en beleid. Alleen wat het register
    *  weet; ontwerpbesluiten en vergunningen staan (nog) niet in de datalaag, en dat staat er dan ook. */
+  /** Ligt het RD-punt in deze GeoJSON-geometrie (Polygon of MultiPolygon, RD-coördinaten)? */
+  function puntInGeo(x, y, g) {
+    if (!g) return false;
+    function inRing(r) {
+      var binnen = false;
+      for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
+        var xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) binnen = !binnen;
+      }
+      return binnen;
+    }
+    function inPoly(p) { return inRing(p[0]) && !p.slice(1).some(inRing); }
+    if (g.type === 'Polygon') return inPoly(g.coordinates);
+    if (g.type === 'MultiPolygon') return g.coordinates.some(inPoly);
+    if (g.type === 'GeometryCollection') return (g.geometries || []).some(function (h) { return puntInGeo(x, y, h); });
+    return false;
+  }
+
+  /** Postcode en huisnummer uit het adreslabel ("Gortemakersteeg 2, 6811KX Arnhem"), of null. */
+  function adresUitLabel(label) {
+    var m = /\s(\d+)[^,]*,\s*(\d{4}\s?[A-Za-z]{2})\b/.exec(label || '');
+    return m ? { huisnummer: m[1], postcode: m[2].replace(/\s/g, '').toUpperCase() } : null;
+  }
+
+  /** Vergunningen en ontwerpen bij deze locatie, één keer per locatie opgehaald (gebruiker 2026-12-11).
+   *  Vergunningen: kennisgevingen uit de officiële bekendmakingen binnen VERGUNNING_STRAAL meter,
+   *  per zaak gebundeld (/v1/vergunningen/zaken, dezelfde bron als het omgevingsvergunningregister).
+   *  Ontwerpen: ontwerpbesluiten op de lokale Ow-documenten (/v1/viewer/regeling/{expr}/wijzigingen);
+   *  per ontwerp kijken we of een gewijzigde locatie het punt raakt. Heeft geen enkele locatie geometrie (nu
+   *  meestal: de backfill liep nog niet), dan raakt het ontwerp deze plek als het een artikel wijzigt dat
+   *  hier geldt (de artikel-wid's van regelmix/document). */
+  var VERGUNNING_STRAAL = 100;
+  function locatieInfo() {
+    var loc = staat.loc;
+    if (staat.locatieInfo && staat.locatieInfo.loc === loc && staat.locatieInfo.docs === staat.docs) return staat.locatieInfo.p;
+    var q = '?x=' + loc.x + '&y=' + loc.y + '&r=' + VERGUNNING_STRAAL;
+    var adres = adresUitLabel(loc.label);
+    if (adres) q += '&postcode=' + encodeURIComponent(adres.postcode) + '&huisnummer=' + encodeURIComponent(adres.huisnummer);
+    var zaken = api('/v1/vergunningen/zaken' + q).then(function (r) { return r; }, function () { return null; });
+    var lokaal = (staat.docs || []).filter(function (d) {
+      return d.bron_type === 'ow' && d.bestuurslaag !== 'rijk' && !isBeleid(d) && d.bron_id;
+    });
+    var hier = lokaleArtikelen().then(function (alle) {
+      var perWid = {};
+      alle.forEach(function (x) { if (x.art && x.art.wid) perWid[x.art.wid] = x.art; });
+      return perWid;
+    }, function () { return {}; });
+    var ontwerpen = Promise.all(lokaal.map(function (d) {
+      return Promise.all([api('/v1/viewer/regeling/' + encodeURIComponent(d.bron_id) + '/wijzigingen'), hier]).then(function (res) {
+        var r = res[0], perWid = res[1];
+        return (r && r.wijzigingen || []).filter(function (w) { return !w.isVervangRegeling; }).map(function (w) {
+          var deltas = w.locatieDeltas || [];
+          var metGeo = deltas.filter(function (l) { return l.geometrie; });
+          var gezien = {}, arts = [];
+          (w.tekstElementen || []).forEach(function (t) {
+            if (t.wid && perWid[t.wid] && !gezien[t.wid]) { gezien[t.wid] = true; arts.push(perWid[t.wid]); }
+          });
+          arts.sort(function (a, b) { return vergelijkNummer(a.nummer || '', b.nummer || ''); });
+          var opGeo = metGeo.length ? metGeo.some(function (l) { return puntInGeo(loc.x, loc.y, l.geometrie); }) : false;
+          return { w: w, doc: d, raakt: opGeo || arts.length > 0, viaGeo: opGeo, arts: arts };
+        });
+      }, function () { return null; });
+    })).then(function (lijsten) {
+      return { fout: lijsten.some(function (l) { return l === null; }), lijst: [].concat.apply([], lijsten.filter(Boolean)) };
+    });
+    var p = Promise.all([zaken, ontwerpen]).then(function (r) { return { zaken: r[0], ontwerpen: r[1] }; });
+    staat.locatieInfo = { loc: loc, docs: staat.docs, p: p };
+    return p;
+  }
+
+  function datumNl(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T12:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  /** Tabblad Over deze locatie: wijzigingen (voorbescherming, ontwerpen, Wro nog niet onherroepelijk),
+   *  openstaande besluiten en vergunningen. Beleid staat er bewust niet meer in (gebruiker 2026-12-11). */
   function vulLocatieTab(doel, badge) {
     var docs = staat.docs || [];
-    var wijz = [];
+    var loc = staat.loc;
+    var vast = [];
     docs.forEach(function (d) {
-      (d.aanvullend || []).forEach(function (v) { wijz.push({ soort: 'voorbescherming', doc: v, hoofd: d }); });
-      if (d.bron_type === 'wro' && d.onherroepelijk === false) wijz.push({ soort: 'wro', doc: d });
+      (d.aanvullend || []).forEach(function (v) { vast.push({ soort: 'voorbescherming', doc: v, hoofd: d }); });
+      if (d.bron_type === 'wro' && d.onherroepelijk === false) vast.push({ soort: 'wro', doc: d });
     });
     function kaartje(kleur, label, titel, onder, actie) {
       return el('div', { class: 'bk-wijz bk-wijz-' + kleur }, [
         el('span', { class: 'bk-wijz-label', text: label }),
         el('b', { text: titel }),
-        el('span', { class: 'muted', text: onder }),
+        onder ? el('span', { class: 'muted', text: onder }) : null,
         actie || null
       ]);
     }
+    function zetBadge(n) {
+      badge.hidden = !n;
+      badge.textContent = n === 1 ? '1 wijziging' : nl(n) + ' wijzigingen';
+    }
+
     var sW = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Wijzigingen' })]);
-    if (!wijz.length) sW.appendChild(el('p', { class: 'muted', text: 'Het register kent hier geen voorbeschermingsregels of plannen die nog niet onherroepelijk zijn. ' +
-      'Ontwerpen die ter inzage liggen staan nog niet in de datalaag.' }));
-    wijz.forEach(function (w) {
+    vast.forEach(function (w) {
       sW.appendChild(w.soort === 'voorbescherming'
         ? kaartje('geel', 'Voorbeschermingsregels · gelden al', w.doc.regeling || 'Voorbeschermingsregels',
             hoofdletter(w.doc.bestuurslaag || '') + ' · bij ' + (w.hoofd.regeling || 'het hoofddocument'),
@@ -2058,24 +2140,116 @@
         : kaartje('geel', 'Vastgesteld · nog niet onherroepelijk', w.doc.regeling || 'Bestemmingsplan',
             'Bestemmingsplan' + (w.doc.dossierstatus ? ' · ' + w.doc.dossierstatus : ''), null));
     });
-    badge.hidden = !wijz.length;
-    badge.textContent = wijz.length === 1 ? '1 wijziging' : nl(wijz.length) + ' wijzigingen';
+    var wLaden = el('p', { class: 'laden', text: 'Ontwerpen zoeken…' });
+    sW.appendChild(wLaden);
     doel.appendChild(sW);
-    doel.appendChild(el('section', { class: 'bk-sectie' }, [
-      el('h2', { text: 'Vergunningen' }),
-      el('p', { class: 'muted' }, ['Verleende vergunningen staan nog niet in deze zandbak. Ze staan per gemeente in het ',
-        el('a', { href: 'https://omgevingsvergunning-register.nl/', rel: 'noopener', text: 'omgevingsvergunningregister' }), '.'])
-    ]));
-    var beleid = docs.filter(isBeleid);
-    var sB = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Beleid' }),
-      el('p', { class: 'muted', text: 'Visies en programma’s binden de overheid, niet u rechtstreeks.' })]);
-    if (beleid.length) sB.appendChild(el('ul', { class: 'bk-beleid blad' }, beleid.slice(0, 4).map(function (d) {
-      return el('li', {}, [el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ alles: true }); }, text: d.regeling || '(zonder titel)' }),
-        el('span', { class: 'muted', text: hoofdletter(d.bestuurslaag || '') })]);
-    }).concat(beleid.length > 4 ? [el('li', {}, [el('a', { href: '#', onclick: function (e) { e.preventDefault(); navigeer({ alles: true }); },
-      text: 'Nog ' + (beleid.length - 4) + ' visies en programma’s' })])] : [])));
-    else sB.appendChild(el('p', { class: 'muted', text: 'Geen visies of programma’s op deze locatie.' }));
+
+    var sB = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Openstaande besluiten' }),
+      el('p', { class: 'muted', text: 'Aanvragen die nog lopen en vergunningen die pas zijn verleend, binnen ' + VERGUNNING_STRAAL +
+        ' meter. Tegen een verleende vergunning kunt u zes weken in bezwaar.' })]);
+    var sV = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Vergunningen' }),
+      el('p', { class: 'muted', text: 'Besluiten op aanvragen binnen ' + VERGUNNING_STRAAL + ' meter, uit de officiële bekendmakingen.' })]);
+    var vLaden = el('p', { class: 'laden', text: 'Vergunningen zoeken…' });
+    sB.appendChild(vLaden);
     doel.appendChild(sB);
+    doel.appendChild(sV);
+    zetBadge(vast.length);
+
+    function zaakRij(z) {
+      var stap = (z.stappen || []).slice(-1)[0] || {};
+      var bezwaar = z._bezwaarTot ? 'bezwaar mogelijk tot ' + datumNl(z._bezwaarTot) + ' (geschat: publicatiedatum + 6 weken)' : null;
+      var url = z.dossier_url || stap.preferred_url || stap.pdf_url;
+      var waar = [z.adres, z.woonplaats].filter(Boolean).join(', ');
+      var meta = [z.uitkomst && z.fase === 'besloten' ? hoofdletter(z.uitkomst) : null, datumNl(z.datum),
+        z.op_adres ? 'op dit adres' : (z.afstand_m != null ? z.afstand_m + ' m' : null), bezwaar].filter(Boolean).join(' · ');
+      return el('li', { class: 'bk-zaak' + (z.op_adres ? ' bk-zaak-hier' : '') }, [
+        el('span', { class: 'bk-zaak-fase bk-fase-' + z.fase, text: z.fase_label }),
+        el('div', { class: 'bk-zaak-tekst' }, [
+          url ? el('a', { href: url, rel: 'noopener', target: '_blank', text: z.onderwerp || z.titel }) : el('b', { text: z.onderwerp || z.titel }),
+          el('span', { class: 'muted', text: [waar, z.bg_naam !== z.woonplaats ? z.bg_naam : null].filter(Boolean).join(' · ') }),
+          el('span', { class: 'muted klein', text: meta })
+        ])
+      ]);
+    }
+    function zaakLijst(sectie, lijst, leegTekst, max) {
+      if (!lijst.length) { sectie.appendChild(el('p', { class: 'muted', text: leegTekst })); return; }
+      var ul = el('ul', { class: 'bk-zaken blad' }, lijst.slice(0, max).map(zaakRij));
+      sectie.appendChild(ul);
+      if (lijst.length > max) {
+        var meer = el('button', { type: 'button', class: 'knop knop-licht', text: 'Nog ' + nl(lijst.length - max) + ' tonen' });
+        meer.addEventListener('click', function () { lijst.slice(max).forEach(function (z) { ul.appendChild(zaakRij(z)); }); meer.remove(); });
+        sectie.appendChild(meer);
+      }
+    }
+
+    locatieInfo().then(function (info) {
+      if (staat.loc !== loc) return;
+      // Ontwerpen en vastgestelde besluiten: alleen wat een regel op deze plek wijzigt, en nog niet geldt.
+      wLaden.remove();
+      var o = info.ontwerpen;
+      var vandaag = new Date().toISOString().slice(0, 10);
+      function isOntwerpW(w) { return w.status === 'ontwerp' || /ontwerp/i.test(w.soort || ''); }
+      function kern(w) {
+        // Ontwerp en besluit heten zelden precies gelijk ("Besluit van het college …" tegen "Besluit van de raad …");
+        // de korte titel na "Wijzigingsbesluit …:" is wel gelijk. Anders de titel zonder "Ontwerp(besluit)".
+        var t = RomThema.kleinTekst(String(w.citeertitel || w.opschrift || ''));
+        var m = /wijzigingsbesluit[^:]*:\s*(.+)$/.exec(t);
+        if (m) t = m[1].replace(/\)\s*$/, '');
+        return t.replace(/^ontwerp(besluit)?\s*/, '').replace(/\s+/g, ' ').trim();
+      }
+      // Een ontwerp waarvan het vastgestelde besluit er ook is (in werking of niet), telt niet meer.
+      var vastgesteldKern = {};
+      o.lijst.forEach(function (x) { if (!isOntwerpW(x.w)) vastgesteldKern[x.doc.bron_id + '|' + kern(x.w)] = true; });
+      var lopendW = o.lijst.filter(function (x) {
+        if (isOntwerpW(x.w)) return !vastgesteldKern[x.doc.bron_id + '|' + kern(x.w)];
+        return !x.w.beginInwerking || x.w.beginInwerking > vandaag;
+      });
+      var ontwerpen = lopendW.filter(function (x) { return x.raakt; })
+        .sort(function (a, b) { return isOntwerpW(b.w) - isOntwerpW(a.w) || String(b.w.bekendOp).localeCompare(String(a.w.bekendOp)); });
+      var elders = lopendW.length - ontwerpen.length;
+      ontwerpen.forEach(function (x) {
+        var w = x.w, isOntwerp = isOntwerpW(w), n = x.arts.length;
+        var raakt = x.viaGeo ? 'raakt deze plek' : 'wijzigt ' + nl(n) + (n === 1 ? ' regel die hier geldt' : ' regels die hier gelden');
+        var arts = x.arts.slice(0, 5).map(function (a) { return [a.nummer ? 'art. ' + a.nummer : null, a.opschrift].filter(Boolean).join(' ') || 'tekst zonder nummer'; }).join(' · ') + (n > 5 ? ' · …' : '');
+        sW.appendChild(kaartje(isOntwerp ? 'blauw' : 'geel',
+          (isOntwerp ? 'Ontwerp' : 'Vastgesteld · nog niet in werking') + ' · ' + raakt + (w.bekendOp ? ' · ' + datumNl(w.bekendOp) : ''),
+          w.citeertitel || w.opschrift || 'Wijziging',
+          hoofdletter(x.doc.bestuurslaag || '') + ' · wijzigt ' + (x.doc.regeling || 'het document') +
+            (isOntwerp ? '' : (w.beginInwerking ? ' · in werking ' + datumNl(w.beginInwerking) : ' · datum inwerkingtreding nog niet bekend')),
+          n ? el('span', { class: 'muted klein', text: arts }) : null));
+      });
+      if (!vast.length && !ontwerpen.length) sW.appendChild(el('p', { class: 'muted', text: 'Geen voorbeschermingsregels, ontwerpen of plannen die nog niet onherroepelijk zijn op deze plek.' }));
+      if (elders) sW.appendChild(el('p', { class: 'muted', text: 'Nog ' + nl(elders) + (elders === 1 ? ' ontwerp of besluit op deze documenten wijzigt' : ' ontwerpen of besluiten op deze documenten wijzigen') + ' geen regel die hier geldt.' }));
+      if (o.fout) sW.appendChild(el('p', { class: 'muted', text: 'Niet alle documenten gaven hun ontwerpen door; de lijst kan onvolledig zijn.' }));
+      sW.appendChild(el('p', { class: 'muted klein', text: 'Ontwerpen van bestemmingsplannen (oud recht) staan hier niet.' }));
+
+      // Vergunningen en openstaande besluiten
+      vLaden.remove();
+      var z = info.zaken;
+      if (!z) {
+        sB.appendChild(el('p', { class: 'muted', text: 'Vergunningen konden niet worden opgehaald.' }));
+        sV.appendChild(el('p', { class: 'muted' }, ['Ze staan ook in het ', el('a', { href: 'https://omgevingsvergunning-register.nl/', rel: 'noopener', text: 'omgevingsvergunningregister' }), '.']));
+        zetBadge(vast.length + ontwerpen.length);
+        return;
+      }
+      var opAdresEerst = function (a, b) { return (b.op_adres - a.op_adres) || (a.afstand_m || 0) - (b.afstand_m || 0) || String(b.datum).localeCompare(String(a.datum)); };
+      // Verleend en minder dan zes weken geleden gepubliceerd: de bezwaartermijn loopt (geschat).
+      z.zaken.forEach(function (x) {
+        if (x.fase !== 'besloten' || !(x.uitkomst === 'verleend' || x.uitkomst === 'van_rechtswege') || !x.datum) return;
+        var tot = new Date(x.datum + 'T12:00:00'); tot.setDate(tot.getDate() + 42);
+        var iso = tot.toISOString().slice(0, 10);
+        if (iso >= vandaag) x._bezwaarTot = iso;
+      });
+      var lopend = z.zaken.filter(function (x) { return x.fase === 'lopend' || x._bezwaarTot; }).sort(opAdresEerst);
+      var besloten = z.zaken.filter(function (x) { return x.fase !== 'lopend' && !x._bezwaarTot; })
+        .sort(function (a, b) { return (b.op_adres - a.op_adres) || String(b.datum).localeCompare(String(a.datum)); });
+      zaakLijst(sB, lopend, 'Geen lopende aanvragen of pas verleende vergunningen binnen ' + VERGUNNING_STRAAL + ' meter.', 5);
+      zaakLijst(sV, besloten, 'Geen vergunningen binnen ' + VERGUNNING_STRAAL + ' meter in de officiële bekendmakingen.', 6);
+      if (z.afgetopt) sV.appendChild(el('p', { class: 'muted klein', text: 'Alleen de nieuwste kennisgevingen; er zijn er meer.' }));
+      sV.appendChild(el('p', { class: 'muted klein' }, ['Meer in het ', el('a', { href: 'https://omgevingsvergunning-register.nl/', rel: 'noopener', text: 'omgevingsvergunningregister' }),
+        '. ‘Besloten’ zegt niet altijd of de vergunning verleend is.']));
+      zetBadge(vast.length + ontwerpen.length + lopend.length);
+    });
   }
 
   /** Geavanceerd zoeken: de thema's van I als uitklaplijst, voor professionals. */

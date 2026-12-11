@@ -936,3 +936,18 @@ html.dso .lk-kop, html.dso .res-kop h1, html.dso .bk-ow-kop h2, html.dso .bk-gro
     font: inherit; font-size: 13px; font-weight: 700; color: var(--acc); cursor: pointer; }
   .context.dicht .geavanceerd-optie, .context.dicht .indeling-uitleg { display: none; }
 }
+
+/* Over deze locatie: ontwerpen, openstaande besluiten en vergunningen (2026-12-11). */
+.bk-wijz-blauw { border-left-color: var(--acc); }
+.bk-wijz-blauw .bk-wijz-label { color: var(--acc); }
+.bk-zaken { list-style: none; margin: 0 0 8px; padding: 0; border-radius: 8px; overflow: hidden; }
+.bk-zaak { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-bottom: 1px solid var(--lijn-2); }
+.bk-zaak:last-child { border-bottom: 0; }
+.bk-zaak-hier { background: color-mix(in oklch, var(--acc) 7%, transparent); }
+.bk-zaak-tekst { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-zaak-tekst a, .bk-zaak-tekst b { font-weight: 700; overflow-wrap: anywhere; }
+.bk-zaak-fase { flex: none; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--grond); color: var(--inkt-2); margin-top: 2px; }
+.bk-fase-lopend { background: #fde68a; color: #713f12; }
+.bk-fase-gestopt { text-decoration: line-through; }
+.bk-sectie .klein { font-size: 12.5px; }
+html.dso .bk-zaken { border-radius: 4px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .12); }
