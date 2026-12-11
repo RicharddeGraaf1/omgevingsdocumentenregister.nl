@@ -195,6 +195,40 @@ de testset (Valkenburg, Delft, Staphorst, Groningen, Hoogeveen, Zundert, Vlissin
 de regels in een subonderwerp, 4% nergens, een lijst na tegel en subonderwerp telt doorgaans 9 regels. Op de
 testpunten is dat 67%, 5% en 8.
 
+### Indeling J: werkzaamheden als ingang op I (2026-12-09)
+
+Indeling *J* (`?indeling=werk`) toont werkzaamheden in de taal van de bezoeker (*Een dakkapel plaatsen of het dak
+verbouwen*, `public/regels-op-maat/werkzaamheden.js`); elke werkzaamheid wijst naar een subonderwerp van I. J meet
+dus `toegang_i()`, met de keuze die via de werkzaamheid loopt (`J_KEUZE`, alleen scope 2, curatie van de agent). Past
+er geen werkzaamheid, dan telt de vraag als niet gevonden: op de site rest dan het zoekveld of indeling I, en die
+meet de benchmark al. Varianten `werk` en `werk_totaal` (documenten totaal, de site-standaard).
+
+Run `2026-12-09_203650` (productie, scope 2), haalbaar van 30: **J 17,3** (totaal 15,6), I 25,3 (totaal 23,0). Waar
+een werkzaamheid past (21 van 30) scoort J gelijk aan I, op twee na: J vindt 19 (asbest via *Asbest verwijderen* ›
+Slopen, I niet) en mist 25 (sportschool als bedrijf; het artikel staat onder Sport). Het gat zit in de negen vragen
+zonder werkzaamheid: 7, 14–18, 21, 22 en 28. Die run miste `werk` in `TOEGANG_EXTRA`; J is offline herberekend op
+dezelfde resultaten (A t/m I identiek).
+
+### Indeling K: onderwerpen voor burgers, bovenop I (2026-12-11)
+
+Indeling *K* (`?indeling=burger`) komt uit het ontwerp *Onderwerpen zoeken voor burgers*: vijf groepen (*Uw huis en
+tuin*, *Energie*, …) met onderwerpen in de woorden van een inwoner, en *Geavanceerd zoeken* = de twaalf tegels van I.
+Een onderwerp bundelt subonderwerpen van I (`naar`) en neemt uit andere subonderwerpen de regels mee waarvan de
+zoektekst op een patroon past (`ook`); data in `public/regels-op-maat/indeling-k.js`, spiegel van `inPlan()` in
+`in_plan_k()`. `toegang_k()` telt groep en onderwerp als twee keuzes, kent geen Verfijn (de K-pagina toont de regels
+per gebied) maar wel het zoekveld. Onderwerp per vraag in `K_KEUZE` (scope 2, curatie van de agent); de
+bouwhoogtevragen 1, 2, 3 en 30 staan apart (`K_LOCATIEKAART`): K beantwoordt die in de kaart *Over deze locatie*,
+niet onder een onderwerp, en ze tellen hier als niet gevonden. Varianten `burger` en `burger_totaal`.
+
+Verwachting vooraf: K wint op J bij de vragen zonder werkzaamheid (water, natuur, verkeer, overlast), maar een
+bundel maakt de lijst langer dan één subonderwerp van I, dus K scoort per vraag hooguit gelijk aan I.
+
+Run `2026-12-11_123959` (productie, scope 2), haalbaar van 30: **K 19,1** (totaal 16,8), I 25,3 (23,0), J 17,3
+(15,6); A t/m J identiek aan 09-12. K wint van J bij de vragen zonder werkzaamheid (water, natuur, overlast) en
+vindt 9 via `ook`, wat I mist. Het gat met I: de bouwhoogtevragen 1, 2 en 30 (locatiekaart, niet gemeten), geen
+onderwerp bij 19, 20 en 21, 25 staat onder Sport en niet onder Bedrijf, en lange bundels zonder Verfijn (4, 5, 7 en
+24 op 50%; 12 en 27 op 70%). Een passend onderwerp bij 23 van de 30 vragen.
+
 ### Scope 2: de testvragen van 17-11-2026
 
 `Benchmark testvragen RoM - nieuwe scope - EL - 17-11-2026.xlsx` telt 30 vragen: 19 uit de oude set (kolom

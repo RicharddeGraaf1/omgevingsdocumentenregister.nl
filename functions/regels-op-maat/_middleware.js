@@ -1,4 +1,4 @@
-// Voorbeeldkaart voor gedeelde links naar Regels op maat (besluit gebruiker 2026-12-07).
+// Voorbeeldkaart voor gedeelde links naar de Digitale zandbak (voorheen Regels op maat) (besluit gebruiker 2026-12-07).
 //
 // WhatsApp, Slack, Teams en LinkedIn voeren geen javascript uit: zij lezen alleen de HTML die de
 // server stuurt. De titel die app.js in het tabblad zet ("Bouwen · Broekhem 33, Valkenburg · …")
@@ -12,9 +12,9 @@
 // Draait na functions/_middleware.js (www-redirect). Alle andere bestanden onder /regels-op-maat/
 // (app.js, rom.css, …) gaan ongewijzigd door.
 
-const NAAM = 'Regels op maat · Omgevingsdocumentenregister';
+const NAAM = 'Digitale zandbak · Omgevingsdocumentenregister';
 const STANDAARD_OMSCHRIJVING =
-  'Welke regels gelden op een adres of perceel? Prototype van omgevingsdocumentenregister.nl — ' +
+  'Welke regels gelden op een adres of perceel? Experimentele omgeving van omgevingsdocumentenregister.nl — ' +
   'onafhankelijk, geen officiële overheidsbron.';
 
 /** Ingekort en zonder stuurtekens: dit komt letterlijk uit een link van een ander. */
@@ -29,7 +29,7 @@ export function voorbeeld(searchParams) {
   const locatie = schoon(searchParams.get('locatie'), 100);
   const heeftPunt = searchParams.has('x') && searchParams.has('y');
   const vraag = schoon(searchParams.get('vraag'), 80);
-  if (!locatie && !heeftPunt) return { titel: 'Regels op maat · Omgevingsdocumentenregister', omschrijving: STANDAARD_OMSCHRIJVING };
+  if (!locatie && !heeftPunt) return { titel: NAAM, omschrijving: STANDAARD_OMSCHRIJVING };
   const waar = locatie || 'een gekozen punt op de kaart';
   const titel = (vraag ? '“' + vraag + '” · ' : '') + 'Regels op ' + waar;
   const omschrijving = (vraag ? 'Regels bij “' + vraag + '” ' : 'Welke regels gelden ') +
