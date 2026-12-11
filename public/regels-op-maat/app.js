@@ -29,16 +29,18 @@
   var STANDAARD_INDELING = 'eigen';
   // Standaardstand (gebruiker 2026-11-25): kenmerkenpaneel bij het artikel. Het vraagvenster stond
   // toen uit; sinds 2026-12-07 staat het aan, want het is het zoekveld op trefwoorden (veranda, dakkapel).
-  // Sinds 2026-12-07 (overleg gebruiker): Rijk standaard mee, en het zoekveld op trefwoorden standaard aan.
-  var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'aan', STANDAARD_INSTRUCTIEREGELS = 'verbergen';
+  // Sinds 2026-12-07 (overleg gebruiker): Rijk standaard mee. Het zoekveld op trefwoorden stond die dag
+  // eerst aan; dezelfde avond besloot de gebruiker: standaard uit. Een link met ?vraagvenster=aan zet het aan.
+  var STANDAARD_PANEEL = 'kenmerken', STANDAARD_VRAAGVENSTER = 'uit', STANDAARD_INSTRUCTIEREGELS = 'verbergen';
   var STANDAARD_DOCUMENTEN = 'totaal';
   // Telefoon (gebruiker 2026-12-07): standaard de onderwerpenboom, de kaart in een eigen tab, zodat
   // er geen lange pagina is om door te scrollen. Bepaald bij het laden; een link zonder ?nav= volgt
   // dus het toestel waarop hij geopend wordt.
   var IS_TELEFOON = window.matchMedia('(max-width: 900px)').matches;
   var STANDAARD_NAV = IS_TELEFOON ? 'boom' : 'tegels';
-  // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei aan.
-  var STANDAARD_DELEN = 'aan';
+  // Delen en het zoekveld zijn vinkjes onder Geavanceerd (gebruiker 2026-12-07); standaard allebei uit
+  // (besluit gebruiker 2026-12-07 19:10). Een link met ?delen=aan of ?vraagvenster=aan zet ze aan.
+  var STANDAARD_DELEN = 'uit';
   var staat = { stijl: 'eigen', loc: null, weergave: 'juridisch', indeling: STANDAARD_INDELING, nav: STANDAARD_NAV, paneel: STANDAARD_PANEEL, documentkeuze: null, documenten: STANDAARD_DOCUMENTEN, vraagvenster: STANDAARD_VRAAGVENSTER, delen: STANDAARD_DELEN, instructieregels: STANDAARD_INSTRUCTIEREGELS, modus: 'standaard', artikel: null, volgnr: 0, docs: null, view: {} };
 
   //   pad      alleen de kopjes boven het artikel — onderwerp én subcategorie
