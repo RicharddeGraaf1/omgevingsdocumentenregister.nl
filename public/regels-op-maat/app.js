@@ -2060,7 +2060,9 @@
    *  Vergunningen: kennisgevingen uit de officiële bekendmakingen binnen VERGUNNING_STRAAL meter,
    *  per zaak gebundeld (/v1/vergunningen/zaken, dezelfde bron als het omgevingsvergunningregister).
    *  Ontwerpen: ontwerpbesluiten op de lokale Ow-documenten (/v1/viewer/regeling/{expr}/wijzigingen);
-   *  per ontwerp kijken we of een gewijzigde locatie het punt raakt. */
+   *  per ontwerp kijken we of een gewijzigde locatie het punt raakt. Heeft geen enkele locatie geometrie (nu
+   *  meestal: de backfill liep nog niet), dan raakt het ontwerp deze plek als het een artikel wijzigt dat
+   *  hier geldt (de artikel-wid's van regelmix/document). */
   var VERGUNNING_STRAAL = 100;
   function locatieInfo() {
     var loc = staat.loc;
@@ -2072,12 +2074,24 @@
     var lokaal = (staat.docs || []).filter(function (d) {
       return d.bron_type === 'ow' && d.bestuurslaag !== 'rijk' && !isBeleid(d) && d.bron_id;
     });
+    var hier = lokaleArtikelen().then(function (alle) {
+      var perWid = {};
+      alle.forEach(function (x) { if (x.art && x.art.wid) perWid[x.art.wid] = x.art; });
+      return perWid;
+    }, function () { return {}; });
     var ontwerpen = Promise.all(lokaal.map(function (d) {
-      return api('/v1/viewer/regeling/' + encodeURIComponent(d.bron_id) + '/wijzigingen').then(function (r) {
+      return Promise.all([api('/v1/viewer/regeling/' + encodeURIComponent(d.bron_id) + '/wijzigingen'), hier]).then(function (res) {
+        var r = res[0], perWid = res[1];
         return (r && r.wijzigingen || []).filter(function (w) { return !w.isVervangRegeling; }).map(function (w) {
           var deltas = w.locatieDeltas || [];
           var metGeo = deltas.filter(function (l) { return l.geometrie; });
-          return { w: w, doc: d, raakt: metGeo.length ? metGeo.some(function (l) { return puntInGeo(loc.x, loc.y, l.geometrie); }) : null };
+          var gezien = {}, arts = [];
+          (w.tekstElementen || []).forEach(function (t) {
+            if (t.wid && perWid[t.wid] && !gezien[t.wid]) { gezien[t.wid] = true; arts.push(perWid[t.wid]); }
+          });
+          arts.sort(function (a, b) { return vergelijkNummer(a.nummer || '', b.nummer || ''); });
+          var opGeo = metGeo.length ? metGeo.some(function (l) { return puntInGeo(loc.x, loc.y, l.geometrie); }) : false;
+          return { w: w, doc: d, raakt: opGeo || arts.length > 0, viaGeo: opGeo, arts: arts };
         });
       }, function () { return null; });
     })).then(function (lijsten) {
@@ -2131,7 +2145,8 @@
     doel.appendChild(sW);
 
     var sB = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Openstaande besluiten' }),
-      el('p', { class: 'muted', text: 'Aanvragen en ontwerpbesluiten binnen ' + VERGUNNING_STRAAL + ' meter die nog lopen. Tot het besluit kunt u vaak een zienswijze indienen.' })]);
+      el('p', { class: 'muted', text: 'Aanvragen die nog lopen en vergunningen die pas zijn verleend, binnen ' + VERGUNNING_STRAAL +
+        ' meter. Tegen een verleende vergunning kunt u zes weken in bezwaar.' })]);
     var sV = el('section', { class: 'bk-sectie' }, [el('h2', { text: 'Vergunningen' }),
       el('p', { class: 'muted', text: 'Besluiten op aanvragen binnen ' + VERGUNNING_STRAAL + ' meter, uit de officiële bekendmakingen.' })]);
     var vLaden = el('p', { class: 'laden', text: 'Vergunningen zoeken…' });
@@ -2142,10 +2157,11 @@
 
     function zaakRij(z) {
       var stap = (z.stappen || []).slice(-1)[0] || {};
+      var bezwaar = z._bezwaarTot ? 'bezwaar mogelijk tot ' + datumNl(z._bezwaarTot) + ' (geschat: publicatiedatum + 6 weken)' : null;
       var url = z.dossier_url || stap.preferred_url || stap.pdf_url;
       var waar = [z.adres, z.woonplaats].filter(Boolean).join(', ');
       var meta = [z.uitkomst && z.fase === 'besloten' ? hoofdletter(z.uitkomst) : null, datumNl(z.datum),
-        z.op_adres ? 'op dit adres' : (z.afstand_m != null ? z.afstand_m + ' m' : null)].filter(Boolean).join(' · ');
+        z.op_adres ? 'op dit adres' : (z.afstand_m != null ? z.afstand_m + ' m' : null), bezwaar].filter(Boolean).join(' · ');
       return el('li', { class: 'bk-zaak' + (z.op_adres ? ' bk-zaak-hier' : '') }, [
         el('span', { class: 'bk-zaak-fase bk-fase-' + z.fase, text: z.fase_label }),
         el('div', { class: 'bk-zaak-tekst' }, [
@@ -2168,23 +2184,42 @@
 
     locatieInfo().then(function (info) {
       if (staat.loc !== loc) return;
-      // Ontwerpen
+      // Ontwerpen en vastgestelde besluiten: alleen wat een regel op deze plek wijzigt, en nog niet geldt.
       wLaden.remove();
       var o = info.ontwerpen;
-      var ontwerpen = o.lijst.filter(function (x) { return x.raakt !== false; })
-        .sort(function (a, b) { return (b.raakt === true) - (a.raakt === true) || String(b.w.bekendOp).localeCompare(String(a.w.bekendOp)); });
-      var elders = o.lijst.length - ontwerpen.length;
+      var vandaag = new Date().toISOString().slice(0, 10);
+      function isOntwerpW(w) { return w.status === 'ontwerp' || /ontwerp/i.test(w.soort || ''); }
+      function kern(w) {
+        // Ontwerp en besluit heten zelden precies gelijk ("Besluit van het college …" tegen "Besluit van de raad …");
+        // de korte titel na "Wijzigingsbesluit …:" is wel gelijk. Anders de titel zonder "Ontwerp(besluit)".
+        var t = RomThema.kleinTekst(String(w.citeertitel || w.opschrift || ''));
+        var m = /wijzigingsbesluit[^:]*:\s*(.+)$/.exec(t);
+        if (m) t = m[1].replace(/\)\s*$/, '');
+        return t.replace(/^ontwerp(besluit)?\s*/, '').replace(/\s+/g, ' ').trim();
+      }
+      // Een ontwerp waarvan het vastgestelde besluit er ook is (in werking of niet), telt niet meer.
+      var vastgesteldKern = {};
+      o.lijst.forEach(function (x) { if (!isOntwerpW(x.w)) vastgesteldKern[x.doc.bron_id + '|' + kern(x.w)] = true; });
+      var lopendW = o.lijst.filter(function (x) {
+        if (isOntwerpW(x.w)) return !vastgesteldKern[x.doc.bron_id + '|' + kern(x.w)];
+        return !x.w.beginInwerking || x.w.beginInwerking > vandaag;
+      });
+      var ontwerpen = lopendW.filter(function (x) { return x.raakt; })
+        .sort(function (a, b) { return isOntwerpW(b.w) - isOntwerpW(a.w) || String(b.w.bekendOp).localeCompare(String(a.w.bekendOp)); });
+      var elders = lopendW.length - ontwerpen.length;
       ontwerpen.forEach(function (x) {
-        var w = x.w, isOntwerp = /ontwerp/i.test(w.soort || w.documenttype || '');
+        var w = x.w, isOntwerp = isOntwerpW(w), n = x.arts.length;
+        var raakt = x.viaGeo ? 'raakt deze plek' : 'wijzigt ' + nl(n) + (n === 1 ? ' regel die hier geldt' : ' regels die hier gelden');
+        var arts = x.arts.slice(0, 5).map(function (a) { return [a.nummer ? 'art. ' + a.nummer : null, a.opschrift].filter(Boolean).join(' ') || 'tekst zonder nummer'; }).join(' · ') + (n > 5 ? ' · …' : '');
         sW.appendChild(kaartje(isOntwerp ? 'blauw' : 'geel',
-          (isOntwerp ? 'Ontwerp' : 'Besluit') + (x.raakt === true ? ' · raakt deze plek' : ' · plek niet bekend') +
-            (w.bekendOp ? ' · ' + datumNl(w.bekendOp) : ''),
+          (isOntwerp ? 'Ontwerp' : 'Vastgesteld · nog niet in werking') + ' · ' + raakt + (w.bekendOp ? ' · ' + datumNl(w.bekendOp) : ''),
           w.citeertitel || w.opschrift || 'Wijziging',
           hoofdletter(x.doc.bestuurslaag || '') + ' · wijzigt ' + (x.doc.regeling || 'het document') +
-            (w.beginInwerking ? ' · in werking ' + datumNl(w.beginInwerking) : ''), null));
+            (isOntwerp ? '' : (w.beginInwerking ? ' · in werking ' + datumNl(w.beginInwerking) : ' · datum inwerkingtreding nog niet bekend')),
+          n ? el('span', { class: 'muted klein', text: arts }) : null));
       });
       if (!vast.length && !ontwerpen.length) sW.appendChild(el('p', { class: 'muted', text: 'Geen voorbeschermingsregels, ontwerpen of plannen die nog niet onherroepelijk zijn op deze plek.' }));
-      if (elders) sW.appendChild(el('p', { class: 'muted', text: nl(elders) + (elders === 1 ? ' ander ontwerp wijzigt' : ' andere ontwerpen wijzigen') + ' dezelfde documenten, maar elders.' }));
+      if (elders) sW.appendChild(el('p', { class: 'muted', text: 'Nog ' + nl(elders) + (elders === 1 ? ' ontwerp of besluit op deze documenten wijzigt' : ' ontwerpen of besluiten op deze documenten wijzigen') + ' geen regel die hier geldt.' }));
       if (o.fout) sW.appendChild(el('p', { class: 'muted', text: 'Niet alle documenten gaven hun ontwerpen door; de lijst kan onvolledig zijn.' }));
       sW.appendChild(el('p', { class: 'muted klein', text: 'Ontwerpen van bestemmingsplannen (oud recht) staan hier niet.' }));
 
@@ -2198,10 +2233,17 @@
         return;
       }
       var opAdresEerst = function (a, b) { return (b.op_adres - a.op_adres) || (a.afstand_m || 0) - (b.afstand_m || 0) || String(b.datum).localeCompare(String(a.datum)); };
-      var lopend = z.zaken.filter(function (x) { return x.fase === 'lopend'; }).sort(opAdresEerst);
-      var besloten = z.zaken.filter(function (x) { return x.fase !== 'lopend'; })
+      // Verleend en minder dan zes weken geleden gepubliceerd: de bezwaartermijn loopt (geschat).
+      z.zaken.forEach(function (x) {
+        if (x.fase !== 'besloten' || !(x.uitkomst === 'verleend' || x.uitkomst === 'van_rechtswege') || !x.datum) return;
+        var tot = new Date(x.datum + 'T12:00:00'); tot.setDate(tot.getDate() + 42);
+        var iso = tot.toISOString().slice(0, 10);
+        if (iso >= vandaag) x._bezwaarTot = iso;
+      });
+      var lopend = z.zaken.filter(function (x) { return x.fase === 'lopend' || x._bezwaarTot; }).sort(opAdresEerst);
+      var besloten = z.zaken.filter(function (x) { return x.fase !== 'lopend' && !x._bezwaarTot; })
         .sort(function (a, b) { return (b.op_adres - a.op_adres) || String(b.datum).localeCompare(String(a.datum)); });
-      zaakLijst(sB, lopend, 'Geen lopende aanvragen of ontwerpbesluiten binnen ' + VERGUNNING_STRAAL + ' meter.', 5);
+      zaakLijst(sB, lopend, 'Geen lopende aanvragen of pas verleende vergunningen binnen ' + VERGUNNING_STRAAL + ' meter.', 5);
       zaakLijst(sV, besloten, 'Geen vergunningen binnen ' + VERGUNNING_STRAAL + ' meter in de officiële bekendmakingen.', 6);
       if (z.afgetopt) sV.appendChild(el('p', { class: 'muted klein', text: 'Alleen de nieuwste kennisgevingen; er zijn er meer.' }));
       sV.appendChild(el('p', { class: 'muted klein' }, ['Meer in het ', el('a', { href: 'https://omgevingsvergunning-register.nl/', rel: 'noopener', text: 'omgevingsvergunningregister' }),
