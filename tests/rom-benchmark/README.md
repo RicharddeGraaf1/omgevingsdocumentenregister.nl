@@ -223,6 +223,12 @@ niet onder een onderwerp, en ze tellen hier als niet gevonden. Varianten `burger
 Verwachting vooraf: K wint op J bij de vragen zonder werkzaamheid (water, natuur, verkeer, overlast), maar een
 bundel maakt de lijst langer dan één subonderwerp van I, dus K scoort per vraag hooguit gelijk aan I.
 
+Run `2026-12-11_123959` (productie, scope 2), haalbaar van 30: **K 19,1** (totaal 16,8), I 25,3 (23,0), J 17,3
+(15,6); A t/m J identiek aan 09-12. K wint van J bij de vragen zonder werkzaamheid (water, natuur, overlast) en
+vindt 9 via `ook`, wat I mist. Het gat met I: de bouwhoogtevragen 1, 2 en 30 (locatiekaart, niet gemeten), geen
+onderwerp bij 19, 20 en 21, 25 staat onder Sport en niet onder Bedrijf, en lange bundels zonder Verfijn (4, 5, 7 en
+24 op 50%; 12 en 27 op 70%). Een passend onderwerp bij 23 van de 30 vragen.
+
 ### Scope 2: de testvragen van 17-11-2026
 
 `Benchmark testvragen RoM - nieuwe scope - EL - 17-11-2026.xlsx` telt 30 vragen: 19 uit de oude set (kolom
