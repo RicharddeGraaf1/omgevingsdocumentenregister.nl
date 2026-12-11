@@ -209,6 +209,20 @@ Slopen, I niet) en mist 25 (sportschool als bedrijf; het artikel staat onder Spo
 zonder werkzaamheid: 7, 14–18, 21, 22 en 28. Die run miste `werk` in `TOEGANG_EXTRA`; J is offline herberekend op
 dezelfde resultaten (A t/m I identiek).
 
+### Indeling K: onderwerpen voor burgers, bovenop I (2026-12-11)
+
+Indeling *K* (`?indeling=burger`) komt uit het ontwerp *Onderwerpen zoeken voor burgers*: vijf groepen (*Uw huis en
+tuin*, *Energie*, …) met onderwerpen in de woorden van een inwoner, en *Geavanceerd zoeken* = de twaalf tegels van I.
+Een onderwerp bundelt subonderwerpen van I (`naar`) en neemt uit andere subonderwerpen de regels mee waarvan de
+zoektekst op een patroon past (`ook`); data in `public/regels-op-maat/indeling-k.js`, spiegel van `inPlan()` in
+`in_plan_k()`. `toegang_k()` telt groep en onderwerp als twee keuzes, kent geen Verfijn (de K-pagina toont de regels
+per gebied) maar wel het zoekveld. Onderwerp per vraag in `K_KEUZE` (scope 2, curatie van de agent); de
+bouwhoogtevragen 1, 2, 3 en 30 staan apart (`K_LOCATIEKAART`): K beantwoordt die in de kaart *Over deze locatie*,
+niet onder een onderwerp, en ze tellen hier als niet gevonden. Varianten `burger` en `burger_totaal`.
+
+Verwachting vooraf: K wint op J bij de vragen zonder werkzaamheid (water, natuur, verkeer, overlast), maar een
+bundel maakt de lijst langer dan één subonderwerp van I, dus K scoort per vraag hooguit gelijk aan I.
+
 ### Scope 2: de testvragen van 17-11-2026
 
 `Benchmark testvragen RoM - nieuwe scope - EL - 17-11-2026.xlsx` telt 30 vragen: 19 uit de oude set (kolom

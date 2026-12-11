@@ -688,7 +688,7 @@ MODI_D = {"stelsel": False, "stelsel_act": True}   # modus -> activiteitengroep 
 MODI_E = ("meervoudig",)
 MODI = ("pad", "imow", "hybride") + tuple(MODI_D) + MODI_E
 TOEGANG_EXTRA = ["hybride_verfijnd", "direct", "direct_document", "hybride_samen", "meervoudig_samen", "eigen",
-                 "direct_totaal", "eigen_totaal", "werk", "werk_totaal"]
+                 "direct_totaal", "eigen_totaal", "werk", "werk_totaal", "burger", "burger_totaal"]
 
 # ── Variant E: D + meer tegels per artikel (2026-10-24) ──
 # Zelfde tegels en chips als D, maar een artikel staat onder ELKE tegel waarover het iets regelt:
@@ -883,6 +883,86 @@ def keuze_j(c):
         return None
     w = J_KEUZE[c["id"]]
     return (w, tuple(WERK[w]["naar"]) if w else None)
+
+
+# ── Indeling K: onderwerpen voor burgers, bovenop I (2026-12-11) ──
+# Een onderwerp van K (public/regels-op-maat/indeling-k.js) bundelt subonderwerpen van I ('naar') en neemt
+# uit andere subonderwerpen de regels mee waarvan de zoektekst op een patroon past ('ook'). Spiegel van
+# inPlan() in app.js. Welk onderwerp de bezoeker bij een vraag kiest: curatie van de agent (scope 2), zoals
+# J_KEUZE. None = er past geen onderwerp; op de site rest dan "Bekijk alle onderwerpen" (= I) of het
+# zoekveld, en dat telt hier als niet gevonden. Bouwhoogte (1, 2, 3, 30) staat in de kaart "Over deze
+# locatie" en niet onder een onderwerp: die vragen tellen apart (K_LOCATIEKAART).
+K_KEUZE = {
+    1: None, 2: None, 3: None, 30: None, 4: "vestigen", 5: "vestigen", 13: "vestigen", 25: "vestigen",
+    26: "vestigen", 6: "water", 7: "verkeer", 8: "aanbouw", 9: "aanbouw", 10: "aanbouw", 24: "aanbouw",
+    11: "bodemenergie", 12: "water", 27: "water", 14: "natuur", 15: "natuur", 16: "water", 17: "water",
+    18: "water", 19: None, 20: None, 21: None, 22: "water", 23: "schutting", 28: "overlast", 29: "overlast",
+}
+K_LOCATIEKAART = {1, 2, 3, 30}
+
+
+def laad_indeling_k():
+    t = (Path(__file__).resolve().parents[2] / "public" / "regels-op-maat" / "indeling-k.js").read_text(encoding="utf-8")
+    d = json.loads(t[t.index("window.RomIndelingK"):].split("=", 1)[1].rsplit(";", 1)[0])
+    uit = {}
+    for g in d["groepen"]:
+        for o in g["onderwerpen"]:
+            o["groep_naam"] = g["naam"]
+            o["_ook"] = [(tuple(x["naar"]), re.compile(x["als"])) for x in o.get("ook", [])]
+            uit[o["id"]] = o
+    return uit
+
+
+KONDERWERP = laad_indeling_k()
+
+
+def keuze_k(c):
+    """Id van het burgeronderwerp bij indeling K, of False als de vraag niet in K_KEUZE staat (scope 1)."""
+    if "golden_scope2" not in GOLDEN_NAAM or c["id"] not in K_KEUZE:
+        return False
+    return K_KEUZE[c["id"]]
+
+
+def in_plan_k(o, plekken, a):
+    """Zoals inPlan() in app.js: 'naar', 'ook' of None."""
+    if any(ii.staat_onder(plekken, t, s) for t, s in o["naar"]):
+        return "naar"
+    if o["_ook"]:
+        tekst = zoektekst_i(a)
+        if any(rx.search(tekst) and n in plekken for n, rx in o["_ook"]):
+            return "ook"
+    return None
+
+
+def toegang_k(raak, alle, kid, termen, documentkeuze=False):
+    """Indeling K: groep, onderwerp, dan de lijst per gebied (geen Verfijn; wel het zoekveld)."""
+    o = KONDERWERP[kid]
+    plek = {id(x): [tuple(p) for p in ii.indeel(x)] for x in alle + raak}
+    termen_n = [norm(t) for t in termen or []]
+    beste = None
+    for a in raak:
+        hoe = in_plan_k(o, plek[id(a)], a)
+        if not hoe:
+            continue
+        soort = [x for x in alle if bool(x.get("beleid")) == bool(a.get("beleid")) and (not a.get("beleid") or x["bron_id"] == a["bron_id"])]
+        sel = [x for x in soort if in_plan_k(o, plek[id(x)], x)]
+        n = n_plan = len(sel)
+        extra = 1 if a.get("beleid") else 0   # beleid staat op het tabblad Over deze locatie
+        via, keuzes = "onderwerp '%s'%s%s" % (o["naam"], " (ook)" if hoe == "ook" else "", " › beleid" if extra else ""), 2 + extra
+        tekst = zoektekst_i(a)
+        for term in termen_n:
+            m = len([x for x in sel if term in zoektekst_i(x)]) if term in tekst else 0
+            if 0 < m < n:
+                n, via, keuzes = m, via + " › zoek '%s'" % term, keuzes + 1
+        kand = {"gevonden": True, "artikel": a["nummer"] or a["opschrift"], "n": n, "via": via, "score": gewicht(n),
+                "keuzes": keuzes + (1 if documentkeuze else 0), "n_sub": n_plan,
+                "streng": n <= STRENG_MAX, "streng_kaal": n_plan <= STRENG_MAX}
+        if not beste or (kand["score"], -n) > (beste["score"], -beste["n"]):
+            beste = kand
+    if beste:
+        return beste
+    waar = sorted({"%s/%s" % p for a in raak for p in plek[id(a)]})
+    return {"gevonden": False, "score": 0.0, "uitleg": "niet onder '%s'; artikel valt onder %s" % (o["naam"], " + ".join(waar) or "?")}
 
 
 def zoektekst_i(a):
@@ -1132,6 +1212,13 @@ def draai_case(api, c, met_vraag=True):
                         mj = m.replace("eigen", "werk")
                         du["toegang"][mj] = (toegang_i(raak, achter_i, kj[1], c.get("termen_d"), documentkeuze=not erachter)
                                              if kj[1] else {"gevonden": False, "score": 0.0, "uitleg": "geen werkzaamheid past"})
+                    kk = keuze_k(c)
+                    if kk is not False:
+                        mk = m.replace("eigen", "burger")
+                        du["toegang"][mk] = (toegang_k(raak, achter_i, kk, c.get("termen_d"), documentkeuze=not erachter)
+                                             if kk else {"gevonden": False, "score": 0.0, "uitleg":
+                                                         "bouwhoogte: kaart Over deze locatie" if c["id"] in K_LOCATIEKAART
+                                                         else "geen burgeronderwerp past"})
         du["indeling"] = {}
         for modus in MODI:
             per = []
@@ -1254,7 +1341,9 @@ VARIANTEN_ALLE = VARIANTEN = [("pad", "A · kopjes (opschriftpad)"), ("imow", "B
              ("eigen", "I · eigen onderwerpen en subonderwerpen, zonder documentkeuze"),
              ("eigen_totaal", "I, documenten totaal (ook Rijk)"),
              ("werk", "J · werkzaamheden (ingang op I), zonder documentkeuze"),
-             ("werk_totaal", "J, documenten totaal (ook Rijk; site-standaard)")]
+             ("werk_totaal", "J, documenten totaal (ook Rijk; site-standaard)"),
+             ("burger", "K · onderwerpen voor burgers (bundels van I), zonder documentkeuze"),
+             ("burger_totaal", "K, documenten totaal (ook Rijk; site-standaard)")]
 
 
 def toegang_cel(t):
@@ -1270,7 +1359,8 @@ def toegang_sectie(resultaten, g):
     if not rij:
         return []
     met_j = any("werk" in (x.get("toegang") or {}) for x in rij)
-    VARIANTEN = [v for v in VARIANTEN_ALLE if met_j or not v[0].startswith("werk")]
+    met_k = any("burger" in (x.get("toegang") or {}) for x in rij)
+    VARIANTEN = [v for v in VARIANTEN_ALLE if (met_j or not v[0].startswith("werk")) and (met_k or not v[0].startswith("burger"))]
     r = ["", "## Toegang via onderwerp — de %d benchmarkvragen (Excel kolom N en O)" % len(rij), "",
          "Per vraag: valt het verwachte artikel onder de tegel uit kolom M (Toeleiding), en tussen hoeveel "
          "artikelen staat het daar in het document? Met het verwachte subonderwerp telt de sub, anders de hele tegel. "
@@ -1352,6 +1442,21 @@ def toegang_sectie(resultaten, g):
                 toegang_cel(t.get("werk_totaal")), toegang_cel(t.get("eigen_totaal"))))
         r += ["", "Vragen met een passende werkzaamheid: **%d van %d**." % (
             sum(1 for x in rij if (keuze_j(g[x["id"]]) or (None, None))[0]), len(rij))]
+    if met_k:
+        r += ["", "### Indeling K — onderwerpen voor burgers, bovenop I", "",
+              "Onderwerp per vraag staat in `K_KEUZE`; een onderwerp bundelt subonderwerpen van I (plus 'ook'-regels op "
+              "patroon). Geen Verfijn op de K-pagina, wel het zoekveld. Past er geen onderwerp, dan telt de vraag als niet "
+              "gevonden; bouwhoogtevragen staan apart, want K toont de bouwhoogte in de kaart Over deze locatie.", "",
+              "| # | Onderwerp | K (totaal) | na onderwerp | I (totaal) |", "|---|---|---|---|---|"]
+        for x in rij:
+            t = x.get("toegang") or {}
+            kk = keuze_k(g[x["id"]])
+            r.append("| %d | %s | %s | %s | %s |" % (
+                x["id"], KONDERWERP[kk]["groep_naam"] + " › " + KONDERWERP[kk]["naam"] if kk else "—",
+                toegang_cel(t.get("burger_totaal")), (t.get("burger_totaal") or {}).get("n_sub", "–"),
+                toegang_cel(t.get("eigen_totaal"))))
+        r += ["", "Vragen met een passend onderwerp: **%d van %d**; via de locatiekaart (bouwhoogte): **%d**." % (
+            sum(1 for x in rij if keuze_k(g[x["id"]])), len(rij), sum(1 for x in rij if x["id"] in K_LOCATIEKAART))]
     return r
 
 
