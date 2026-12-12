@@ -2080,17 +2080,24 @@
       return perWid;
     }, function () { return {}; });
     var ontwerpen = Promise.all(lokaal.map(function (d) {
-      return Promise.all([api('/v1/viewer/regeling/' + encodeURIComponent(d.bron_id) + '/wijzigingen'), hier]).then(function (res) {
+      // ?kort=true (OCD-API 2026-12-11): alleen besluiten, wids en raaktPunt, geen tekst en geometrie.
+      // Een API zonder kort negeert de parameter en geeft de volle respons; die werkt hieronder ook.
+      return Promise.all([api('/v1/viewer/regeling/' + encodeURIComponent(d.bron_id) + '/wijzigingen?kort=true&x=' +
+        Math.round(loc.x) + '&y=' + Math.round(loc.y)), hier]).then(function (res) {
         var r = res[0], perWid = res[1];
         return (r && r.wijzigingen || []).filter(function (w) { return !w.isVervangRegeling; }).map(function (w) {
-          var deltas = w.locatieDeltas || [];
-          var metGeo = deltas.filter(function (l) { return l.geometrie; });
+          var wids = w.tekstWids || (w.tekstElementen || []).map(function (t) { return t.wid; });
           var gezien = {}, arts = [];
-          (w.tekstElementen || []).forEach(function (t) {
-            if (t.wid && perWid[t.wid] && !gezien[t.wid]) { gezien[t.wid] = true; arts.push(perWid[t.wid]); }
+          wids.forEach(function (wid) {
+            if (wid && perWid[wid] && !gezien[wid]) { gezien[wid] = true; arts.push(perWid[wid]); }
           });
           arts.sort(function (a, b) { return vergelijkNummer(a.nummer || '', b.nummer || ''); });
-          var opGeo = metGeo.length ? metGeo.some(function (l) { return puntInGeo(loc.x, loc.y, l.geometrie); }) : false;
+          var opGeo;
+          if ('raaktPunt' in w) opGeo = w.raaktPunt === true;
+          else {
+            var metGeo = (w.locatieDeltas || []).filter(function (l) { return l.geometrie; });
+            opGeo = metGeo.length ? metGeo.some(function (l) { return puntInGeo(loc.x, loc.y, l.geometrie); }) : false;
+          }
           return { w: w, doc: d, raakt: opGeo || arts.length > 0, viaGeo: opGeo, arts: arts };
         });
       }, function () { return null; });
