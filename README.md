@@ -37,15 +37,15 @@ linkt door — het herberekent nooit iets.
 
 ## Draaien
 
-Zero-build. Statisch serveren volstaat:
+Zero-build. Zet `OCD_API_KEY_PUBLIC` in `.dev.vars` (gitignored) en start de site
+met de proxy erbij:
 
 ```bash
-python -m http.server 8080 -d public
+npx wrangler pages dev public
 ```
 
-`app.js` merkt localhost op en praat dan rechtstreeks met de OCD-API op
-`http://localhost:8002`. In productie loopt alles via de `/api`-proxy in
-`functions/`, zodat de API-sleutel server-side blijft.
+Alles loopt via de `/api`-proxy in `functions/`, ook lokaal, zodat de API-sleutel
+server-side blijft.
 
 ## Stand
 

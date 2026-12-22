@@ -2,7 +2,7 @@
 
 Onafhankelijk register van omgevingsdocumenten (Ow) en de Wro-plannen die onder
 het overgangsrecht nog gelden. Zero-build statische site op **Cloudflare Pages**,
-backend = de OCD-API op Railway via de `/api`-proxy in `functions/`.
+backend = de OCD-API (https://ocd.elconteo.nl) via de `/api`-proxy in `functions/`.
 
 **Dit is geen overheidsvoorziening.** Geen ministerie-attributie, geen
 "Landelijke Voorziening"-ondertitel, geen rijkshuisstijl, geen
@@ -38,9 +38,14 @@ geeft élke API-call 404 terwijl de site er normaal uitziet.
 
 ### Bump de `?v=` bij elke wijziging in een .js of .css
 
-`public/index.html` laadt de assets als `/app.js?v=2026-08-04a` (idem
-`lenzen.js`, `styles.css`). **Wijzig je een van die bestanden, verhoog dan die
-token** — één keer, hij is voor alle drie gelijk.
+`public/index.html` laadt de assets met een token, zoals `/app.js?v=2026-09-16c`.
+**Wijzig je een van die bestanden, verhoog dan de token**:
+
+- `public/index.html`: één token voor `stijl.css`, `styles.css`, `lenzen.js`,
+  `gio.js` en `app.js`. Verhoog hem overal tegelijk.
+- `public/regels-op-maat/index.html`: een eigen token per bestand. Verhoog alleen
+  die van het bestand dat je wijzigt. `stijl.css` wordt door beide pagina's
+  geladen, dus verhoog hem dan in allebei.
 
 Waarom dit nodig is: op het custom domein krijgen `.js` en `.css` alsnog
 `max-age=14400`, ook al zegt `_headers` `max-age=0, must-revalidate`. De
@@ -127,14 +132,57 @@ Vanilla, geen framework, geen buildstap.
 - `public/index.html` — shell (fonts, header, mountpunt, footer)
 - `public/styles.css` — CSS-variabelen, licht + donker (`prefers-color-scheme`
   én een `data-theme`-override via de toggle)
-- `public/app.js` — router (path-based, SPA-fallback via `_redirects`) + de vijf
-  views
+- `public/app.js` — router (path-based, SPA-fallback via `_redirects`) + de views,
+  waaronder Vragenbomen (`/vragenbomen`)
+- `public/stijl.css` — gedeelde huisstijl, ook gebruikt door Regels op maat
+- `public/regels-op-maat/` — een eigen pagina, zie hieronder
 - `public/lenzen.js` — de federatieve laag: laadt de oordeel-feeds, normaliseert
   ze naar het contract en rendert de lensstrook
 
-Lokaal draaien: serveer `public/` statisch (bv. `python -m http.server 8080 -d public`)
-en zorg dat de OCD-API op `http://localhost:8002` luistert. `app.js` detecteert
-localhost en praat dan rechtstreeks met de API in plaats van via `/api`.
+Lokaal draaien: `npx wrangler pages dev public` vanuit de repo-root, met
+`OCD_API_KEY_PUBLIC` in `.dev.vars` (gitignored). Alle scripts praten altijd met
+`/api`, ook lokaal, en de proxy gaat naar de productie-API. Een statische server
+alleen (`python -m http.server`) toont dus wel de pagina, maar geen data.
+
+## Regels op maat (`public/regels-op-maat/`)
+
+**Regels op maat wordt overgedragen aan andere mensen.** Werk er daarom aan alsof de
+volgende lezer de voorgeschiedenis niet kent:
+
+- Leg een ontwerpbesluit vast in deze repo, met datum en reden, bij de code of in
+  dit bestand. Verwijs niet naar een gesprek of naar een bestand op iemands pc.
+- Houd de map zelfstandig leesbaar. Hangt iets af van de rest van het register of
+  van de OCD-API, schrijf dat er dan bij.
+
+Voor bezoekers heet het sinds 2026-12-11 "Digitale zandbak" (experimenteel). De URL
+blijft `/regels-op-maat/`, zodat gedeelde links blijven werken;
+`/digitale-zandbak` stuurt door.
+
+**Waar het van afhangt**
+
+- OCD-API via `functions/api/[[catchall]].js`. Een nieuw pad werkt pas als het in
+  `ALLOWED_PREFIXES` staat; voeg het smal toe, niet een hele prefix.
+- PDOK voor adressen, percelen en de achtergrondkaart, rechtstreeks uit de browser.
+- `functions/regels-op-maat/` vult de voorbeeldkaart van gedeelde links.
+- `public/vendor/ocd-regeltekst.js` is een kopie. De bron staat in de OCD-repo; bewerk
+  de kopie niet.
+- Een eigen CSP en Permissions-Policy in `public/_headers`. Een nieuw extern domein
+  moet daarin staan.
+
+**Besluiten die in de code zitten**
+
+- Standaard: indeling I, documenten inclusief Rijk, "Over deze locatie" aan. Het
+  zoekveld en de knop Delen staan standaard uit, onder Geavanceerd.
+- Indeling I (`indeling-i.js`) deelt de artikelen in. J (`werkzaamheden.js`) en K
+  (`indeling-k.js`) zijn andere ingangen op I, geen tweede indeling.
+- Mobile first. Test telefoonhoogtes ook met 100vh groter dan `innerHeight`: Android
+  Chrome doet dat, Playwright niet.
+- De stand "DSO-toolkit-gebaseerd" staat standaard uit. Voor breder gebruik van die
+  huisstijl is schriftelijke toestemming nodig.
+
+**Toetsen:** `tests/rom-benchmark/` (zie de README daar) meet of 40 vragen bij het
+juiste artikel uitkomen. Draai hem na een wijziging in de indeling.
+Achtergrond per fase: `docs/REALISATIEPLAN.md` in de repo RoM-prototype.
 
 ## De twee regels die het register definiëren
 
@@ -167,8 +215,8 @@ localhost en praat dan rechtstreeks met de API in plaats van via `/api`.
 - **Geen tijdreeksen voor Ow.** De datalaag is een momentopname. Het scherm
   *Landelijk beeld* zegt expliciet dat de kwartaalgrafiek ontbreekt in plaats
   van een gereconstrueerde reeks te tonen.
-- **Nieuwe endpoints moeten op `main` staan** vóór een `railway up` op de
-  OCD-kant. De `/v1/planvoorraad/*`-router is eerder van productie verdwenen
+- **Nieuwe endpoints moeten op `main` van OCD staan**; een push daarheen deployt
+  de API. De `/v1/planvoorraad/*`-router is eerder van productie verdwenen
   omdat de code alleen op een feature-branch stond.
 
 ## Verder lezen
