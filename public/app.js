@@ -1744,13 +1744,16 @@
       blok.appendChild(n);
     });
 
-    nietGevonden.forEach(function (t) {
+    if (nietGevonden.length) {
+      var nrs = nietGevonden.map(function (t) { return t.nummer_vragenboom; });
+      var een = nrs.length === 1;
       blok.appendChild(el('p', { class: 'vb-bron', text:
-        vbBoomnamen(t.genoemd_door) +
-        ((t.genoemd_door || []).length > 1 ? ' noemen' : ' noemt') +
-        ' ook artikel ' + t.nummer_vragenboom +
-        '. Welk artikel van dit omgevingsplan dat is, konden we niet vaststellen.' }));
-    });
+        'De vragenboom noemt' + (lijst.length ? ' ook' : '') + ' artikel ' + (een ? nrs[0]
+          : nrs.slice(0, -1).join(', ') + ' en ' + nrs[nrs.length - 1]) +
+        '. ' + (een ? 'Welk artikel van dit omgevingsplan dat is'
+          : 'Welke artikelen van dit omgevingsplan dat zijn') +
+        ', konden we niet vaststellen.' }));
+    }
     return blok;
   }
 
