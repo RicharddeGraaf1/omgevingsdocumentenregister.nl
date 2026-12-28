@@ -1,0 +1,4651 @@
+{
+ "meta": {
+  "start": "2026-12-28 14:22",
+  "api": "https://omgevingsdocumentenregister.nl/api",
+  "duur": 1317.962605
+ },
+ "benchmark": {
+  "scope2_met": {
+   "1": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 21,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 27,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "2": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 19,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 19,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 25,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 25,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "3": {
+    "vraag": "Wat is hier het maximum bebouwingspercentage?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    }
+   },
+   "4": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "5": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "6": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 77,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 77,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "7": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 5,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 6,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "8": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "9": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "10": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "11": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 36,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 38,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "12": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 40,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 221,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "15": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 457,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 457,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "17": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "18": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 34,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Welke regels gelden hier voor ontzorgen asbest?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    }
+   },
+   "20": {
+    "vraag": "Welke beperkingen gelden hier vanwege archeologie?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 24,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 24,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 85,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 85,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Mag ik hier as verstrooien?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-water/lozen + i-wonen/voorzieningen"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-water/lozen + i-wonen/voorzieningen"
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier zwemmen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 108,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Hoe hoog mag een perceelafscheiding hier zijn?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 2,
+     "via": "sub 'Schutting, tuin en andere bouwwerken'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 7,
+     "via": "sub 'Schutting, tuin en andere bouwwerken'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 7,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "24": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 3,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "25": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 108,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "26": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "27": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 41,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "28": {
+    "vraag": "Welke concentraties ozon zijn hier maximaal toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 1,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 39,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 2,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 513,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Welk geluidplafond is hier toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 25,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.7,
+     "keuzes": 3,
+     "n_sub": 31,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 230,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 312,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 6,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 11,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 11,
+     "streng": false,
+     "streng_kaal": false
+    }
+   }
+  },
+  "scope2_zonder": {
+   "1": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 21,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 27,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "2": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 19,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 19,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 25,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 25,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "3": {
+    "vraag": "Wat is hier het maximum bebouwingspercentage?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    }
+   },
+   "4": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "5": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "6": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 77,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 77,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "7": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    }
+   },
+   "8": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "9": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "10": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "11": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 36,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 38,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "12": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 34,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 215,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "15": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 453,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 453,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "17": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "18": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Welke regels gelden hier voor ontzorgen asbest?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    }
+   },
+   "20": {
+    "vraag": "Welke beperkingen gelden hier vanwege archeologie?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 21,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 21,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 82,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 82,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Mag ik hier as verstrooien?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-wonen/voorzieningen"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-wonen/voorzieningen"
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier zwemmen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 108,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Hoe hoog mag een perceelafscheiding hier zijn?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 2,
+     "via": "sub 'Schutting, tuin en andere bouwwerken'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 6,
+     "via": "sub 'Schutting, tuin en andere bouwwerken'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "24": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 3,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "25": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 108,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "26": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "27": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 35,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "28": {
+    "vraag": "Welke concentraties ozon zijn hier maximaal toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 1,
+     "via": "onderwerp — niet onder 'Luchtkwaliteit en rook' maar onder 'Andere regels over geluid, geur en veiligheid' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 256,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 7,
+     "via": "onderwerp — niet onder 'Luchtkwaliteit en rook' maar onder 'Andere regels over geluid, geur en veiligheid' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 1443,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Welk geluidplafond is hier toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 25,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.7,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 230,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 233,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 6,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 11,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 11,
+     "streng": false,
+     "streng_kaal": false
+    }
+   }
+  },
+  "scope2_met_rijkboom": {
+   "1": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 21,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 229,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "2": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 19,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 19,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 227,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 227,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "3": {
+    "vraag": "Wat is hier het maximum bebouwingspercentage?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    }
+   },
+   "4": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "5": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "6": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 76,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 76,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "7": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 5,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 6,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "8": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "9": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "10": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "11": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 35,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 45,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "12": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 41,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 22,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 238,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "15": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 460,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 460,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "17": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "18": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 35,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Welke regels gelden hier voor ontzorgen asbest?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    }
+   },
+   "20": {
+    "vraag": "Welke beperkingen gelden hier vanwege archeologie?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 23,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 23,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 85,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 85,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Mag ik hier as verstrooien?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-water/lozen + i-wonen/voorzieningen"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-water/lozen + i-wonen/voorzieningen"
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier zwemmen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 123,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Hoe hoog mag een perceelafscheiding hier zijn?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 1,
+     "via": "onderwerp — niet onder 'Schutting, tuin en andere bouwwerken' maar onder 'Vergunning voor bouwen' › zoek 'perceelafscheiding'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 516,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 2,
+     "via": "onderwerp — niet onder 'Schutting, tuin en andere bouwwerken' maar onder 'Vergunning voor bouwen' › zoek 'perceelafscheiding'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 785,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "24": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "25": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 123,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "26": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "27": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 42,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "28": {
+    "vraag": "Welke concentraties ozon zijn hier maximaal toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 1,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 39,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 2,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 545,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Welk geluidplafond is hier toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 25,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.7,
+     "keuzes": 3,
+     "n_sub": 31,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 312,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 319,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 6,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 213,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 213,
+     "streng": false,
+     "streng_kaal": false
+    }
+   }
+  },
+  "scope2_zonder_rijkboom": {
+   "1": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 21,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "5.9",
+     "n": 2,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw' › zoek 'bouwhoogte'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 229,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "2": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 19,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.9,
+     "keuzes": 2,
+     "n_sub": 19,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "25.2",
+     "n": 227,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 227,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "3": {
+    "vraag": "Wat is hier het maximum bebouwingspercentage?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "geen verwacht artikel om naar te zoeken"
+    }
+   },
+   "4": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "11.1",
+     "n": 5,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "5": {
+    "vraag": "Mag ik hier een winkel beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1",
+     "n": 3,
+     "via": "sub 'Winkels'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 3,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "6": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 76,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 76,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "7": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    }
+   },
+   "8": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "9": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "10": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "11": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 35,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 45,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "12": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 36,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 22,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 236,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "15": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 456,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 456,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 20,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "17": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "18": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 29,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Welke regels gelden hier voor ontzorgen asbest?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-bouwen/slopen + i-ondernemen/milieu"
+    }
+   },
+   "20": {
+    "vraag": "Welke beperkingen gelden hier vanwege archeologie?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 21,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.7,
+     "keuzes": 2,
+     "n_sub": 21,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "7.3",
+     "n": 83,
+     "via": "onderwerp — niet onder 'Archeologie' maar onder 'Cultuurhistorie en werelderfgoed'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 83,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Mag ik hier as verstrooien?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-wonen/voorzieningen"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-wonen/voorzieningen"
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier zwemmen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "13.3",
+     "n": 4,
+     "via": "sub 'Sport en spel' › verfijn 'Zwemmen en varen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 123,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Hoe hoog mag een perceelafscheiding hier zijn?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 1,
+     "via": "onderwerp — niet onder 'Schutting, tuin en andere bouwwerken' maar onder 'Vergunning voor bouwen' › zoek 'perceelafscheiding'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 513,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.26",
+     "n": 2,
+     "via": "onderwerp — niet onder 'Schutting, tuin en andere bouwwerken' maar onder 'Vergunning voor bouwen' › zoek 'perceelafscheiding'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 752,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "24": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "20.2.5",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "25": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.79",
+     "n": 1,
+     "via": "sub 'Sport en spel' › zoek 'sportschool'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 123,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "26": {
+    "vraag": "Mag ik hier een sportschool beginnen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "27": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 37,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "28": {
+    "vraag": "Welke concentraties ozon zijn hier maximaal toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 1,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 32,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 1,
+     "via": "sub 'Luchtkwaliteit en rook' › zoek 'ozon'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 345,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Welk geluidplafond is hier toegestaan?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 25,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.7,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.184",
+     "n": 293,
+     "via": "sub 'Geluid' › zoek 'geluid'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 295,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de maximale bouwhoogte?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 6,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.1",
+     "n": 213,
+     "via": "sub 'Hoogte, omvang en plaats van een gebouw'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 213,
+     "streng": false,
+     "streng_kaal": false
+    }
+   }
+  },
+  "scope1_met": {
+   "11": {
+    "vraag": "Mag ik hier een houtzagerij beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 2,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 249,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 249,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "12": {
+    "vraag": "Mag ik hier een houtzagerij beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "22.1",
+     "n": 2,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "22.1",
+     "n": 249,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 249,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 77,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 77,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 5,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.1.1",
+     "n": 6,
+     "via": "sub 'Parkeren en stallen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "15": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "17": {
+    "vraag": "Mag ik hier een dakkapel bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "18": {
+    "vraag": "Mag ik hier een dakkapel bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.24",
+     "n": 5,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakkapel'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.24",
+     "n": 5,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakkapel'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "20": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 36,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 38,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 40,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 41,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "24": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 221,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "25": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "26": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 457,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Beschermde natuurgebieden'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 457,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "27": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "28": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "31": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 31,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "32": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 26,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "33": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 34,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "34": {
+    "vraag": "Wat is hier het beleid t.a.v. hoogwaterbescherming?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Huidig beleid",
+     "n": 37,
+     "via": "sub 'Wateroverlast en overstroming' › beleid",
+     "score": 0.5,
+     "keuzes": 4,
+     "n_sub": 37,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Huidig beleid",
+     "n": 37,
+     "via": "sub 'Wateroverlast en overstroming' › beleid",
+     "score": 0.5,
+     "keuzes": 4,
+     "n_sub": 37,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "35": {
+    "vraag": "Welke regels gelden hier over aanvragen van subsidie voor natuur- en landschapsbeheer?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "36": {
+    "vraag": "Welke regels gelden hier over aanvragen van subsidie voor natuur- en landschapsbeheer?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "37": {
+    "vraag": "Welke visie is hier op de spoorwegverbinding tussen het noorden en de Randstad?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: ontwerp (Nota Ruimte) — het register toont alleen geldende documenten",
+     "buiten_scope": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: ontwerp (Nota Ruimte) — het register toont alleen geldende documenten",
+     "buiten_scope": true
+    }
+   },
+   "38": {
+    "vraag": "Welke lange termijnvisie is hier op een doorontwikkeling van de Betuwelijn?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    }
+   },
+   "39": {
+    "vraag": "Welke ambitie is hier t.a.v. het terugdringen van broeikasgassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "§ 1 Energietransitie: van fossiel naar duurzaam",
+     "n": 2,
+     "via": "sub 'Klimaat en energietransitie' › beleid",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "§ 1 Energietransitie: van fossiel naar duurzaam",
+     "n": 2,
+     "via": "sub 'Klimaat en energietransitie' › beleid",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "40": {
+    "vraag": "Kunnen er nog zienswijzen worden ingediend op het plan voor de aanleg van een windpark hier?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: procedure-informatie (einde inzagetermijn) — staat in geen regel",
+     "buiten_scope": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: procedure-informatie (einde inzagetermijn) — staat in geen regel",
+     "buiten_scope": true
+    }
+   }
+  },
+  "scope1_zonder": {
+   "11": {
+    "vraag": "Mag ik hier een houtzagerij beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 2,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 4,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 4,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "12": {
+    "vraag": "Mag ik hier een houtzagerij beginnen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "22.1",
+     "n": 2,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "22.1",
+     "n": 4,
+     "via": "sub 'Bedrijven en bedrijventerrein'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 4,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "13": {
+    "vraag": "Mag ik hier boten verhuren?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 6,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "29.1",
+     "n": 77,
+     "via": "sub 'Varen en ligplaatsen'",
+     "score": 0.5,
+     "keuzes": 2,
+     "n_sub": 77,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "14": {
+    "vraag": "Mag ik hier een parkeerplaats aanleggen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    }
+   },
+   "15": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.26",
+     "n": 4,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakopbouw'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "16": {
+    "vraag": "Mag ik hier een dakopbouw bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-aanvragen/None + i-bodem/graven + i-erfgoed/archeologie + i-erfgoed/monument"
+    }
+   },
+   "17": {
+    "vraag": "Mag ik hier een dakkapel bouwen?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "18": {
+    "vraag": "Mag ik hier een dakkapel bouwen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.24",
+     "n": 5,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakkapel'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.24",
+     "n": 5,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › zoek 'dakkapel'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "19": {
+    "vraag": "Mag ik hier een dakterras aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 13,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "4.42",
+     "n": 2,
+     "via": "sub 'Dakkapel, dakopbouw en dakterras' › verfijn 'Dakterrassen'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "20": {
+    "vraag": "Hoe diep in de bodem mag ik hier een warmtepomp aanleggen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 2,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.42",
+     "n": 36,
+     "via": "sub 'Warmtepomp, bodemenergie en warmtenet' › zoek 'bodem'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 38,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "21": {
+    "vraag": "Welke regels gelden hier voor het onttrekken van grondwater voor besproeien van gewassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 18,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.10",
+     "n": 9,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van grondwater'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 34,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "22": {
+    "vraag": "Mag ik hier water aan het meertje onttrekken?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 19,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.5",
+     "n": 2,
+     "via": "sub 'Grondwater en water oppompen' › verfijn 'Onttrekken van water aan een oppervlaktewaterlichaam'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 35,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "23": {
+    "vraag": "Mag ik hier een datacenter ontwikkelen van 10 MVA?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › zoek 'datacenter'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 5,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "6.32b",
+     "n": 4,
+     "via": "sub 'Datacenters' › verfijn 'Datacenters'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "24": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 33,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "12.6",
+     "n": 1,
+     "via": "sub 'Beschermde dieren en planten, jacht' › zoek 'damhert'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 215,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "25": {
+    "vraag": "Welke regels gelden hier t.a.v. het doden van zwervende damherten?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "26": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 6,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 1.0,
+     "keuzes": 2,
+     "n_sub": 6,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2",
+     "n": 453,
+     "via": "onderwerp — niet onder 'Beschermde dieren en planten, jacht' maar onder 'Andere regels over bomen, natuur en landschap'",
+     "score": 0.5,
+     "keuzes": 1,
+     "n_sub": 453,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "27": {
+    "vraag": "Is de aalscholver hier een beschermde diersoort?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "28": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "29": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 7,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.9",
+     "n": 12,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'overstroming'",
+     "score": 0.9,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "30": {
+    "vraag": "Wat is hier de overstromingskans?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "negatieve vraag: terecht leeg",
+     "terecht_leeg": true
+    }
+   },
+   "31": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 21,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "32": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 8,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "3.11",
+     "n": 4,
+     "via": "sub 'Wateroverlast en overstroming' › verfijn 'Omgevingswaarden wateroverlast regionale wateren'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 16,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "33": {
+    "vraag": "Wat is hier de kans op wateroverlast?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 14,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "2.7",
+     "n": 6,
+     "via": "sub 'Wateroverlast en overstroming' › zoek 'wateroverlast'",
+     "score": 1.0,
+     "keuzes": 3,
+     "n_sub": 24,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "34": {
+    "vraag": "Wat is hier het beleid t.a.v. hoogwaterbescherming?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Huidig beleid",
+     "n": 37,
+     "via": "onderwerp — niet onder 'Wateroverlast en overstroming' maar onder 'Andere regels over water'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 37,
+     "streng": false,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Huidig beleid",
+     "n": 37,
+     "via": "onderwerp — niet onder 'Wateroverlast en overstroming' maar onder 'Andere regels over water'",
+     "score": 0.5,
+     "keuzes": 3,
+     "n_sub": 37,
+     "streng": false,
+     "streng_kaal": false
+    }
+   },
+   "35": {
+    "vraag": "Welke regels gelden hier over aanvragen van subsidie voor natuur- en landschapsbeheer?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "36": {
+    "vraag": "Welke regels gelden hier over aanvragen van subsidie voor natuur- en landschapsbeheer?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "Natuur- en landschapsbeheer",
+     "n": 2,
+     "via": "sub 'Subsidie voor natuur- en landschapsbeheer' › beleid › verfijn 'Beheersubsidies'",
+     "score": 1.0,
+     "keuzes": 5,
+     "n_sub": 20,
+     "streng": true,
+     "streng_kaal": false
+    }
+   },
+   "37": {
+    "vraag": "Welke visie is hier op de spoorwegverbinding tussen het noorden en de Randstad?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: ontwerp (Nota Ruimte) — het register toont alleen geldende documenten",
+     "buiten_scope": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: ontwerp (Nota Ruimte) — het register toont alleen geldende documenten",
+     "buiten_scope": true
+    }
+   },
+   "38": {
+    "vraag": "Welke lange termijnvisie is hier op een doorontwikkeling van de Betuwelijn?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "artikel valt onder i-overig/None"
+    }
+   },
+   "39": {
+    "vraag": "Welke ambitie is hier t.a.v. het terugdringen van broeikasgassen?",
+    "eigen": {
+     "gevonden": true,
+     "artikel": "§ 1 Energietransitie: van fossiel naar duurzaam",
+     "n": 2,
+     "via": "sub 'Klimaat en energietransitie' › beleid",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    },
+    "eigen_totaal": {
+     "gevonden": true,
+     "artikel": "§ 1 Energietransitie: van fossiel naar duurzaam",
+     "n": 2,
+     "via": "sub 'Klimaat en energietransitie' › beleid",
+     "score": 1.0,
+     "keuzes": 4,
+     "n_sub": 2,
+     "streng": true,
+     "streng_kaal": true
+    }
+   },
+   "40": {
+    "vraag": "Kunnen er nog zienswijzen worden ingediend op het plan voor de aanleg van een windpark hier?",
+    "eigen": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: procedure-informatie (einde inzagetermijn) — staat in geen regel",
+     "buiten_scope": true
+    },
+    "eigen_totaal": {
+     "gevonden": false,
+     "score": 0.0,
+     "uitleg": "buiten bereik: procedure-informatie (einde inzagetermijn) — staat in geen regel",
+     "buiten_scope": true
+    }
+   }
+  }
+ },
+ "artikelen": {
+  "gewoon": {
+   "punten": 45,
+   "mislukt": [],
+   "telling": {
+    "bestemmingsplan": {
+     "n": 7550,
+     "met_klein": 4867,
+     "zonder_klein": 4890,
+     "gelijk": 7237,
+     "met_pad": 2661,
+     "sub_kwijt": 261,
+     "met_geen": 833,
+     "zonder_geen": 1123,
+     "met_sub": 1752,
+     "zonder_sub": 1491,
+     "met_onderwerp": 98,
+     "zonder_onderwerp": 46
+    },
+    "alles": {
+     "n": 36807,
+     "met_klein": 6180,
+     "zonder_klein": 6106,
+     "gelijk": 30154,
+     "met_pad": 23973,
+     "sub_kwijt": 2631,
+     "met_geen": 4910,
+     "zonder_geen": 7124,
+     "met_sub": 23511,
+     "zonder_sub": 20880,
+     "met_onderwerp": 2206,
+     "zonder_onderwerp": 2697
+    },
+    "Ow decentraal": {
+     "n": 14071,
+     "met_sub": 12212,
+     "zonder_sub": 12115,
+     "gelijk": 12477,
+     "met_pad": 12112,
+     "sub_kwijt": 97,
+     "met_klein": 1032,
+     "zonder_klein": 973,
+     "met_geen": 441,
+     "zonder_geen": 588,
+     "met_onderwerp": 386,
+     "zonder_onderwerp": 395
+    },
+    "Rijk": {
+     "n": 5115,
+     "met_klein": 171,
+     "zonder_klein": 126,
+     "gelijk": 3015,
+     "met_pad": 3949,
+     "sub_kwijt": 841,
+     "met_sub": 4019,
+     "zonder_sub": 3178,
+     "met_geen": 242,
+     "zonder_geen": 534,
+     "met_onderwerp": 683,
+     "zonder_onderwerp": 1277
+    },
+    "beleid": {
+     "n": 10071,
+     "met_geen": 3394,
+     "zonder_geen": 4879,
+     "gelijk": 7425,
+     "met_pad": 5251,
+     "sub_kwijt": 1432,
+     "met_sub": 5528,
+     "zonder_sub": 4096,
+     "zonder_klein": 117,
+     "met_onderwerp": 1039,
+     "met_klein": 110,
+     "zonder_onderwerp": 979
+    }
+   },
+   "verloren": [
+    [
+     "i-ondernemen/milieu",
+     975
+    ],
+    [
+     "i-aanvragen/None",
+     574
+    ],
+    [
+     "i-hinder/geluid",
+     360
+    ],
+    [
+     "i-bodem/kwaliteit",
+     333
+    ],
+    [
+     "i-ondernemen/bedrijf",
+     332
+    ],
+    [
+     "i-bouwen/overig",
+     326
+    ],
+    [
+     "i-hinder/lucht",
+     305
+    ],
+    [
+     "i-groen/groen",
+     250
+    ],
+    [
+     "i-energie/besparen",
+     249
+    ],
+    [
+     "i-landbouw/vee",
+     220
+    ],
+    [
+     "i-recreatie/overig",
+     217
+    ],
+    [
+     "i-wonen/voorzieningen",
+     214
+    ],
+    [
+     "i-verkeer/kabels",
+     167
+    ],
+    [
+     "i-erfgoed/overig",
+     161
+    ],
+    [
+     "i-wonen/woning",
+     155
+    ],
+    [
+     "i-groen/overig",
+     153
+    ],
+    [
+     "i-water/keringen",
+     130
+    ],
+    [
+     "i-verkeer/wegen",
+     129
+    ],
+    [
+     "i-groen/landschap",
+     128
+    ],
+    [
+     "i-bouwen/werk",
+     127
+    ],
+    [
+     "i-wonen/gebruik",
+     120
+    ],
+    [
+     "i-water/overig",
+     114
+    ],
+    [
+     "i-water/lozen",
+     105
+    ],
+    [
+     "i-hinder/overig",
+     95
+    ],
+    [
+     "i-landbouw/mest",
+     93
+    ],
+    [
+     "i-groen/gebieden",
+     91
+    ],
+    [
+     "i-water/overlast",
+     68
+    ],
+    [
+     "i-bouwen/vergunning",
+     63
+    ],
+    [
+     "i-bouwen/aansluiting",
+     57
+    ],
+    [
+     "i-water/drinkwater",
+     43
+    ],
+    [
+     "i-groen/bomen",
+     38
+    ],
+    [
+     "i-hinder/veiligheid",
+     38
+    ],
+    [
+     "i-verkeer/parkeren",
+     36
+    ],
+    [
+     "i-groen/soorten",
+     26
+    ],
+    [
+     "i-bouwen/aanbouw",
+     25
+    ],
+    [
+     "i-hinder/geur",
+     25
+    ],
+    [
+     "i-energie/zon",
+     25
+    ],
+    [
+     "i-ondernemen/winkel",
+     22
+    ],
+    [
+     "i-landbouw/teelt",
+     21
+    ],
+    [
+     "i-energie/wind",
+     16
+    ],
+    [
+     "i-verkeer/luchtvaart",
+     13
+    ],
+    [
+     "i-water/onttrekken",
+     12
+    ],
+    [
+     "i-hinder/trillingen",
+     9
+    ],
+    [
+     "i-bodem/graven",
+     8
+    ],
+    [
+     "i-bouwen/erf",
+     6
+    ],
+    [
+     "i-ondernemen/horeca",
+     5
+    ],
+    [
+     "i-bouwen/uiterlijk",
+     5
+    ],
+    [
+     "i-verkeer/openbaar",
+     5
+    ],
+    [
+     "i-ondernemen/datacenter",
+     4
+    ],
+    [
+     "i-groen/subsidie",
+     4
+    ],
+    [
+     "i-overheid/None",
+     1
+    ],
+    [
+     "i-bouwen/maat",
+     1
+    ]
+   ]
+  },
+  "rijkboom": {
+   "punten": 45,
+   "mislukt": [],
+   "telling": {
+    "bestemmingsplan": {
+     "n": 7550,
+     "met_klein": 4867,
+     "zonder_klein": 4890,
+     "gelijk": 7237,
+     "met_pad": 2661,
+     "sub_kwijt": 261,
+     "met_geen": 833,
+     "zonder_geen": 1123,
+     "met_sub": 1752,
+     "zonder_sub": 1491,
+     "met_onderwerp": 98,
+     "zonder_onderwerp": 46
+    },
+    "alles": {
+     "n": 36756,
+     "met_klein": 6179,
+     "zonder_klein": 6096,
+     "gelijk": 30648,
+     "met_pad": 23983,
+     "sub_kwijt": 1924,
+     "met_geen": 4823,
+     "zonder_geen": 6836,
+     "met_sub": 23927,
+     "zonder_sub": 22003,
+     "met_onderwerp": 1827,
+     "zonder_onderwerp": 1821
+    },
+    "Ow decentraal": {
+     "n": 14071,
+     "met_sub": 12212,
+     "zonder_sub": 12115,
+     "gelijk": 12477,
+     "met_pad": 12112,
+     "sub_kwijt": 97,
+     "met_klein": 1032,
+     "zonder_klein": 973,
+     "met_geen": 441,
+     "zonder_geen": 588,
+     "met_onderwerp": 386,
+     "zonder_onderwerp": 395
+    },
+    "Rijk": {
+     "n": 5064,
+     "met_klein": 170,
+     "zonder_klein": 116,
+     "gelijk": 3509,
+     "met_pad": 3959,
+     "sub_kwijt": 134,
+     "met_sub": 4435,
+     "zonder_sub": 4301,
+     "met_geen": 155,
+     "zonder_geen": 246,
+     "met_onderwerp": 304,
+     "zonder_onderwerp": 401
+    },
+    "beleid": {
+     "n": 10071,
+     "met_geen": 3394,
+     "zonder_geen": 4879,
+     "gelijk": 7425,
+     "met_pad": 5251,
+     "sub_kwijt": 1432,
+     "met_sub": 5528,
+     "zonder_sub": 4096,
+     "zonder_klein": 117,
+     "met_onderwerp": 1039,
+     "met_klein": 110,
+     "zonder_onderwerp": 979
+    }
+   },
+   "verloren": [
+    [
+     "i-ondernemen/milieu",
+     816
+    ],
+    [
+     "i-aanvragen/None",
+     500
+    ],
+    [
+     "i-bouwen/overig",
+     326
+    ],
+    [
+     "i-bodem/kwaliteit",
+     321
+    ],
+    [
+     "i-ondernemen/bedrijf",
+     313
+    ],
+    [
+     "i-hinder/geluid",
+     305
+    ],
+    [
+     "i-hinder/lucht",
+     280
+    ],
+    [
+     "i-groen/groen",
+     250
+    ],
+    [
+     "i-energie/besparen",
+     249
+    ],
+    [
+     "i-landbouw/vee",
+     220
+    ],
+    [
+     "i-wonen/voorzieningen",
+     214
+    ],
+    [
+     "i-recreatie/overig",
+     212
+    ],
+    [
+     "i-verkeer/kabels",
+     163
+    ],
+    [
+     "i-erfgoed/overig",
+     160
+    ],
+    [
+     "i-wonen/woning",
+     155
+    ],
+    [
+     "i-groen/overig",
+     153
+    ],
+    [
+     "i-groen/landschap",
+     128
+    ],
+    [
+     "i-water/keringen",
+     123
+    ],
+    [
+     "i-water/overig",
+     114
+    ],
+    [
+     "i-wonen/gebruik",
+     110
+    ],
+    [
+     "i-verkeer/wegen",
+     104
+    ],
+    [
+     "i-bouwen/werk",
+     98
+    ],
+    [
+     "i-hinder/overig",
+     98
+    ],
+    [
+     "i-landbouw/mest",
+     93
+    ],
+    [
+     "i-water/lozen",
+     71
+    ],
+    [
+     "i-groen/gebieden",
+     64
+    ],
+    [
+     "i-water/overlast",
+     64
+    ],
+    [
+     "i-bouwen/vergunning",
+     63
+    ],
+    [
+     "i-bouwen/aansluiting",
+     51
+    ],
+    [
+     "i-water/drinkwater",
+     43
+    ],
+    [
+     "i-verkeer/parkeren",
+     36
+    ],
+    [
+     "i-hinder/veiligheid",
+     34
+    ],
+    [
+     "i-bouwen/aanbouw",
+     25
+    ],
+    [
+     "i-energie/zon",
+     25
+    ],
+    [
+     "i-groen/bomen",
+     24
+    ],
+    [
+     "i-ondernemen/winkel",
+     22
+    ],
+    [
+     "i-groen/soorten",
+     22
+    ],
+    [
+     "i-landbouw/teelt",
+     19
+    ],
+    [
+     "i-verkeer/luchtvaart",
+     13
+    ],
+    [
+     "i-water/onttrekken",
+     11
+    ],
+    [
+     "i-energie/wind",
+     9
+    ],
+    [
+     "i-hinder/geur",
+     8
+    ],
+    [
+     "i-bodem/graven",
+     8
+    ],
+    [
+     "i-bouwen/erf",
+     6
+    ],
+    [
+     "i-ondernemen/horeca",
+     5
+    ],
+    [
+     "i-bouwen/uiterlijk",
+     5
+    ],
+    [
+     "i-verkeer/openbaar",
+     5
+    ],
+    [
+     "i-groen/subsidie",
+     4
+    ],
+    [
+     "i-hinder/trillingen",
+     1
+    ],
+    [
+     "i-bouwen/maat",
+     1
+    ]
+   ]
+  }
+ }
+}
