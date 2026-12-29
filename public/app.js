@@ -1687,8 +1687,9 @@
        te vinden zijn. Ze staan onder de relationele lijst en niet ertussen:
        ze komen langs een andere weg binnen en dat hoort zichtbaar te blijven. */
     var genoemd = a.genoemde_artikelen || [];
-    if (genoemd.length) {
-      rechts.appendChild(vbGenoemd(genoemd));
+    var nietGevonden = a.genoemde_artikelen_niet_gevonden || [];
+    if (genoemd.length || nietGevonden.length) {
+      rechts.appendChild(vbGenoemd(genoemd, nietGevonden));
     }
 
     kolommen.appendChild(links);
@@ -1697,40 +1698,69 @@
     return wrap;
   }
 
-  /* Geen vermoeden, maar een vindplaats: de bronhouder heeft het artikelnummer
-     zelf in de vragenboom gezet. Daarom staat er WELKE boom hem noemt, en
-     niet -- zoals bij de heuristiek hiernaast -- een gok op basis van de
-     wettekst. */
-  function vbGenoemd(lijst) {
+  /* Dat de vragenboom het artikel noemt is geen vermoeden: de bronhouder heeft
+     het nummer zelf in de boom gezet. Daarom staat er WELKE boom hem noemt.
+     Welk artikel hij bedoelt kan wel onze vertaling zijn: ongeveer de helft van
+     de verwijzingen gebruikt een andere nummering dan het omgevingsplan (gemeten
+     2026-12-28, zie ocd-api/vragenboom_artikelen.py in de OCD-repo). Wijkt het
+     nummer af, dan staan beide nummers er en zeggen we dat de koppeling van ons
+     is. Wat we niet eenduidig vinden, noemen we zonder te gokken. */
+  function vbGenoemd(lijst, nietGevonden) {
     var blok = el('div', { class: 'vb-genoemd' });
     blok.appendChild(el('h4', {}, [
       document.createTextNode('Ook genoemd door de vragenboom'),
-      el('span', { class: 'vb-aantal', text: nl(lijst.length) +
-        (lijst.length === 1 ? ' artikel' : ' artikelen') })
+      lijst.length ? el('span', { class: 'vb-aantal', text: nl(lijst.length) +
+        (lijst.length === 1 ? ' artikel' : ' artikelen') }) : null
     ]));
-    blok.appendChild(el('p', { class: 'vb-genoemduit muted', text:
-      'Deze artikelen staan niet hierboven, omdat de annotatie ze aan een ' +
-      'andere activiteit heeft gehangen — meestal een bredere, zoals ' +
-      '“milieubelastende activiteit”. Het zijn vaak de algemene bepalingen: ' +
-      'maatwerkvoorschriften, meet- en rekenbepalingen, toepassingsbereik. ' +
-      'De vragenboom verwijst er wél naar.' }));
+    if (lijst.length) {
+      blok.appendChild(el('p', { class: 'vb-genoemduit muted', text:
+        'Deze artikelen staan niet hierboven, omdat de annotatie ze aan een ' +
+        'andere activiteit heeft gehangen — meestal een bredere, zoals ' +
+        '“milieubelastende activiteit”. Het zijn vaak de algemene bepalingen: ' +
+        'maatwerkvoorschriften, meet- en rekenbepalingen, toepassingsbereik. ' +
+        'De vragenboom verwijst er wél naar.' }));
+    }
 
     lijst.forEach(function (t) {
+      var inBoom = (t.nummers_vragenboom || [t.nummer]).join(' en ');
+      var anders = inBoom !== t.nummer;
+      var bomen = vbBoomnamen(t.genoemd_door);
       var n = el('article', { class: 'vb-art vb-art--genoemd' });
       n.appendChild(el('div', { class: 'vb-artkop' }, [
         el('span', { class: 'vb-artnr', text: 'Artikel ' + t.nummer }),
-        t.opschrift ? el('span', { class: 'vb-artop', text: t.opschrift }) : null
+        t.opschrift ? el('span', { class: 'vb-artop', text: t.opschrift }) : null,
+        anders ? el('span', { class: 'vb-artlid', text: 'in de vragenboom: ' + inBoom }) : null
       ]));
       if (t.tekst) n.appendChild(el('p', { class: 'vb-arttx', text: t.tekst }));
-      n.appendChild(el('div', { class: 'vb-bron' }, [
-        el('span', { text: 'Genoemd door ' +
-          (t.genoemd_door || []).map(vbBoomnaam).join(' en ') +
-          '. Vastgelegd door de overheid in de vragenboom zelf, niet door ' +
-          'ons afgeleid.' })
+      n.appendChild(el('div', { class: anders ? 'vb-vermoed' : 'vb-bron' }, [
+        el('span', { text: anders
+          ? bomen + ((t.genoemd_door || []).length > 1 ? ' noemen' : ' noemt') +
+            ' artikel ' + inBoom + '. De vragenboom gebruikt een ' +
+            'andere nummering dan dit omgevingsplan; daar is het artikel ' +
+            t.nummer + '. Die koppeling is van ons, niet van de overheid.'
+          : 'Genoemd door ' + bomen + '. Vastgelegd door de overheid in de ' +
+            'vragenboom zelf, niet door ons afgeleid.' })
       ]));
       blok.appendChild(n);
     });
+
+    if (nietGevonden.length) {
+      var nrs = nietGevonden.map(function (t) { return t.nummer_vragenboom; });
+      var een = nrs.length === 1;
+      blok.appendChild(el('p', { class: 'vb-bron', text:
+        'De vragenboom noemt' + (lijst.length ? ' ook' : '') + ' artikel ' + (een ? nrs[0]
+          : nrs.slice(0, -1).join(', ') + ' en ' + nrs[nrs.length - 1]) +
+        '. ' + (een ? 'Welk artikel van dit omgevingsplan dat is'
+          : 'Welke artikelen van dit omgevingsplan dat zijn') +
+        ', konden we niet vaststellen.' }));
+    }
     return blok;
+  }
+
+  function vbBoomnamen(typeringen) {
+    return (typeringen || []).map(function (t) {
+      return '“' + vbBoomnaam(t) + '”';
+    }).join(' en ');
   }
 
   /* De vragen zoals het Omgevingsloket ze stelt, op inter:prioriteit.

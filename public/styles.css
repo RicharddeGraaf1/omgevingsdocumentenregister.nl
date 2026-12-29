@@ -617,6 +617,7 @@ td.num, th.num { text-align: right; font-family: var(--mono); padding-right: 0; 
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .vb-genoemduit { margin: 0 0 14px; font-size: .84rem; line-height: 1.5; max-width: 62ch; }
 .vb-art--genoemd { padding-left: 13px; border-left: 2px solid var(--rule-soft); }
+.vb-art--genoemd .vb-arttx { white-space: pre-line; }
 .vb-bron { margin-top: 6px; font-size: .8rem; color: var(--ink-3); line-height: 1.45; }
 
 /* ══ Stijl C — schermlaag (fase 5, stap 2) ══════════════════════════════

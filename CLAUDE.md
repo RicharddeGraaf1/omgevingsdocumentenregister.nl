@@ -38,7 +38,7 @@ geeft élke API-call 404 terwijl de site er normaal uitziet.
 
 ### Bump de `?v=` bij elke wijziging in een .js of .css
 
-`public/index.html` laadt de assets met een token, zoals `/app.js?v=2026-09-16c`.
+`public/index.html` laadt de assets met een token, zoals `/app.js?v=2026-12-28`.
 **Wijzig je een van die bestanden, verhoog dan de token**:
 
 - `public/index.html`: één token voor `stijl.css`, `styles.css`, `lenzen.js`,
